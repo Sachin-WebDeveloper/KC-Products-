@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> About Us</title>
+  <link rel="stylesheet" href="style.css">
+ 
+    
+  
+<!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for phone icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  
+
+
+
+
+
+
+
+
+<!-- /* =========================🌿 Floating WhatsApp Icon ============================== */ -->
+<style>
+.whatsapp-float {
+  position: fixed !important;     /* <<< SCROLL KE BAAD BHI FIXED */
+  bottom: 20px;
+  right: 20px;
+
+  width: 55px;
+  height: 55px;
+  background-color: #25D366;
+  color: white;
+
+  border-radius: 50%;
+  text-align: center;
+  font-size: 28px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  z-index: 999999 !important;     /* <<< HAR CHEEZ KE UPAR DIKHNE KE LIYE */
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.whatsapp-float:hover {
+  background-color: #1ebe57;
+  transform: scale(1.1);
+}
+
+/* Mobile view */
+@media (max-width: 992px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+</style>
+
+<!-- ===== About Hero (Right-edge touch + 50% bottom overlap) ===== -->
+<style>
+  .ah-hero {
+    position: relative;
+    width: 100%;
+    overflow: visible;                   /* card half bahar visible rahe */
+    background: #000;
+  }
+
+  /* Full-width banner */
+  .ah-hero__media {
+    position: relative;
+    width: 100%;
+    height: clamp(360px, 55vw, 560px);
+  }
+  .ah-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .ah-hero__media::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.2));
+    pointer-events:none;
+  }
+
+  /* 💡 Card: right border touch + 50% overlap from bottom */
+  .ah-hero__card{
+    position:absolute;
+    right:0;                              /* 👉 right edge ko touch */
+    bottom:0;                             /* anchor at banner bottom */
+    transform: translateY(30%);           /* push down = apni height ka 50% (exact half outside) */
+    width:min(720px, 60vw);
+    height: 380px;
+    background:#fff;
+    border-radius: 20px 0 0 20px;         /* right side flush, left side rounded */
+    box-shadow: 0 20px 50px rgba(0,0,0,.22);
+    padding: 24px 28px;
+    color:#111827;
+    z-index:2;
+  }
+
+  .ah-hero__tag{
+    font:600 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    letter-spacing:.12em; text-transform:uppercase;
+    color:#f97316; margin-bottom:8px;
+  }
+  .ah-hero__title{
+    font:700 clamp(22px,3.2vw,34px)/1.25 "Poppins",system-ui,sans-serif;
+    margin:0 0 8px;
+  }
+  .ah-hero__text{
+    font:400 15px/1.7 "Poppins",system-ui,sans-serif;
+    color:#4b5563; margin:0 0 8px;
+  }
+  .ah-hero__text strong{color:#111827; font-weight:600;}
+
+  /* 📱 Mobile / Tablet */
+  @media (max-width: 900px){
+    .ah-hero__card{
+      position:relative;
+      right:auto; bottom:auto; transform:none;
+      width:min(760px, 92%);
+      margin:-60px auto 20px;            /* little overlap feel */
+      border-radius:16px;                /* mobile pe normal card */
+      padding:20px 22px;
+    }
+    .ah-hero__media::after{
+      background:linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.15));
+    }
+  }
+</style>
+
+<!-- CODE FOR PROMISE SECTION -->
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+/* 🔹 Main Section */
+.promise-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  padding: 80px 8%;
+  flex-wrap: wrap;
+  margin-top: 120px; /* ya jitna distance chahiye (100px, 150px etc.) */
+
+}
+
+/* 🔹 Left Image */
+.promise-left {
+  flex: 1 1 45%;
+  max-width: 600px;
+}
+.promise-left img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* 🔹 Right Content */
+.promise-right {
+  flex: 1 1 45%;
+  max-width: 600px;
+}
+.promise-right h2 {
+  color: #222;
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+.promise-right p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+/* 🔹 Sub Icons / Points (optional) */
+.promise-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.promise-icons div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #0a6939;
+  font-size: 0.95rem;
+}
+.promise-icons i {
+  color: #0a6939;
+  font-size: 18px;
+}
+
+/* 🔹 Responsive (Mobile + Tablet) */
+@media (max-width: 992px) {
+  .promise-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 0px 6%;
+  }
+
+  .promise-left, .promise-right {
+    max-width: 100%;
+  }
+
+  .promise-right {
+    margin-top: 40px;
+  }
+
+  .promise-icons {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    justify-content: center;
+  }
+}
+</style>
+
+<!-- ===================== TIMELINE (no horizontal scroll on desktop; single-row everywhere) ===================== -->
+<style>
+  :root{
+    --ink:#0f172a; --muted:#6b7280; --brand:#0b6939; --brandLite:#e7f4ec;
+  }
+  .timeline-wrap{
+    max-width:1200px; margin:64px auto; padding:0 16px;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; color:var(--ink);
+  }
+  .timeline-head{
+    text-align:center; margin:0 0 18px;
+    font-size:clamp(22px,3vw,36px); font-weight:800;
+  }
+
+  /* ---- GRID: 100% width (no max-content), so desktop par scrollbar nahi aayega ---- */
+  .timeline-grid{
+    display:grid; gap:22px; align-items:stretch; width:100%;
+    grid-template-columns: 0.9fr 1.2fr 1.2fr;   /* desktop ratios */
+  }
+
+  /* ==== LEFT: Years ==== */
+  .years{
+    display:flex; flex-direction:column; justify-content:center;
+    min-height:420px;  /* total column height (edit if needed) */
+  }
+  .years-inner{ display:flex; flex-direction:column; gap:8px; }
+  .year-item{
+    cursor:pointer; border-radius:12px; padding:10px 12px;
+    font-weight:900; letter-spacing:.2px;
+    font-size:clamp(16px,2vw,22px);
+    color:var(--ink); opacity:.35; user-select:none; white-space:nowrap;
+    transition:background .15s, opacity .15s, transform .15s, color .15s;
+  }
+  .year-item:hover{ transform:translateX(2px); }
+  .year-item.active{
+    opacity:1; color:#0a6b33;
+    background:linear-gradient(90deg,var(--brandLite),transparent 70%);
+  }
+
+  /* ==== MIDDLE: Story (no buttons) ==== */
+  .story{ display:flex; flex-direction:column; justify-content:center; min-height:420px; }
+  .story-year{
+    display:inline-block; width:max-content;
+    font-size:clamp(26px,3.6vw,46px); font-weight:900; line-height:1;
+    border-bottom:6px solid #cfe9da; padding:8px 14px 2px; margin-bottom:12px;
+  }
+  .story-title{ font-size:clamp(18px,2vw,26px); font-weight:800; margin:6px 0 10px; }
+  .story-desc{ color:var(--muted); line-height:1.8; font-size:clamp(14px,1.2vw,16px); }
+
+  /* ==== RIGHT: Image ==== */
+  .stage{ position:relative; border-radius:16px; overflow:hidden; background:#e1e4e7; min-height:420px; }
+  .stage img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+              opacity:0; transform:scale(1.02); transition:opacity .35s ease, transform .5s ease; }
+  .stage img.active{ opacity:1; transform:scale(1); }
+
+  /* ---- MOBILE/TABLET: still one row (no wrap), but everything shrinks — no horizontal scroll ---- */
+  @media (max-width: 992px){
+    .timeline-grid{
+      grid-template-columns: 1fr 1.1fr 1.1fr;   /* slightly tighter */
+      gap:16px;
+    }
+    .years, .story, .stage{ min-height:360px; }
+    .year-item{ padding:8px 10px; }
+  }
+  @media (max-width: 768px){
+    .timeline-grid{
+      grid-template-columns: 0.9fr 1fr 1fr;   /* even tighter */
+      gap:12px;
+    }
+    .years, .story, .stage{ min-height:320px; }
+  }
+  @media (max-width: 560px){
+    .timeline-wrap{ padding:0 10px; }
+    .timeline-grid{
+      grid-template-columns: 0.8fr 0.95fr 0.95fr;   /* smallest ratios */
+      gap:10px;
+    }
+    .years, .story, .stage{ min-height:280px; }
+    .year-item{ padding:6px 8px; }
+  }
+
+
+
+/* ===================== ✅ LARGE SCREEN – ABOUT HERO (BOTTOM-RIGHT CARD) ===================== */
+/* Paste at VERY END of style.css */
+
+@media (min-width: 1400px){
+
+  /* Full-height hero on large screens */
+  .ah-hero__media{
+    height: 65vh !important;      /* full viewport height */
+    min-height: 720px !important;  /* safety for shorter screens */
+  }
+
+  /* Right info card – bottom-right, 40% width */
+  .ah-hero__card{
+    width: 40vw !important;        /* ~40% of banner width */
+    max-width: none !important;
+    right: 0 !important;
+    bottom: 0 !important;          /* keep bottom-right */
+    top: auto !important;
+    transform: none !important;    /* remove center overlap */
+    min-height: 55vh !important;   /* balanced height vs banner */
+    padding: 40px 44px !important; /* breathing space */
+    border-radius: 18px !important;
+  }
+
+  /* Text scale */
+  .ah-hero__tag{
+    font-size: 40px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .ah-hero__title{
+    font-size: clamp(34px, 2.2vw, 52px) !important;
+    line-height: 1.22 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .ah-hero__text{
+    font-size: clamp(18px, 1.1vw, 22px) !important;
+    line-height: 1.85 !important;
+  }
+}
+
+/* ===================== EXTRA LARGE (2K / 4K) ===================== */
+@media (min-width: 1800px){
+
+  .ah-hero__media{
+    min-height: 820px !important;
+  }
+
+  .ah-hero__card{
+    width: 38vw !important;        /* slightly tighter on very wide screens */
+    min-height: 23vh !important;
+    padding: 46px 52px !important;
+  }
+
+  .ah-hero__title{
+    font-size: 58px !important;
+  }
+
+  .ah-hero__text{
+    font-size: 40px !important;
+  }
+}
+
+/* ===================== ✅ LARGE SCREEN – ABOUT HERO CARD HALF OVERLAP ===================== */
+/* Paste at VERY END of style.css */
+
+@media (min-width: 1400px){
+
+  /* Allow card to go outside banner */
+  .ah-hero{
+    overflow: visible !important;
+  }
+  .ah-hero__media{
+    overflow: hidden !important;
+  }
+
+  /* Card: half inside + half outside */
+  .ah-hero__card{
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+
+    /* 🔥 Half overlap effect (adjust value if needed) */
+    transform: translateY(50%) !important;
+  }
+}
+
+/* Extra large (2K/4K) – slightly more overlap if you want */
+@media (min-width: 1800px){
+  .ah-hero__card{
+    transform: translateY(55%) !important;
+  }
+}
+
+  
+
+/* ===================== ✅ LARGE SCREEN – PROMISE / CONTENT SCALE FIX ===================== */
+/* Only affects large screens */
+@media (min-width: 1400px) {
+
+  /* Main container width + spacing from top */
+  .promise-section{
+    max-width: 70vw !important;          /* ✅ 70% width */
+    margin: 140px auto 0 !important;     /* ✅ top se space (overlap fix) */
+    padding: 90px 0 !important;
+    gap: 80px !important;
+  }
+
+  /* Left image container */
+  .promise-left{
+    max-width: 48% !important;
+  }
+
+  .promise-left img{
+    border-radius: 14px !important;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18) !important;
+  }
+
+  /* Right content */
+  .promise-right{
+    max-width: 48% !important;
+  }
+
+  /* Heading scale */
+  .promise-right h2{
+    font-size: clamp(34px, 2.2vw, 52px) !important;
+    line-height: 1.25 !important;
+    margin-bottom: 26px !important;
+  }
+
+  /* Paragraph scale */
+  .promise-right p{
+    font-size: clamp(18px, 1.1vw, 22px) !important;
+    line-height: 1.9 !important;
+    margin-bottom: 22px !important;
+  }
+
+  /* Icons list */
+  .promise-icons{
+    gap: 22px !important;
+    margin-top: 28px !important;
+  }
+
+  .promise-icons div{
+    font-size: 18px !important;
+    gap: 12px !important;
+  }
+
+  .promise-icons i{
+    font-size: 22px !important;
+  }
+}
+
+/* ===================== EXTRA LARGE (2K / 4K) ===================== */
+@media (min-width: 1800px){
+
+  .promise-section{
+    max-width: 60vw !important;
+    margin-top: 160px !important;
+  }
+
+  .promise-right h2{
+    font-size: 55px !important;
+  }
+
+  .promise-right p{
+    font-size: 40px !important;
+  }
+
+  .promise-icons div{
+    font-size: 30px !important;
+  }
+}
+
+
+/* ===================== ✅ LARGE SCREEN – TIMELINE SCALE FIX ===================== */
+/* Paste at VERY END of style.css */
+
+@media (min-width: 1400px) {
+
+  /* Main container width */
+  .timeline-wrap{
+    max-width: 70vw !important;   /* ✅ 70% screen width */
+    margin: 120px auto !important;
+  }
+
+  /* Main heading */
+  .timeline-head{
+    font-size: clamp(36px, 2.6vw, 56px) !important;
+    margin-bottom: 50px !important;
+  }
+
+  /* Grid spacing */
+  .timeline-grid{
+    gap: 60px !important;
+  }
+
+  /* ================= LEFT – Years ================= */
+  .years{
+    min-height: 520px !important;
+  }
+
+  .year-item{
+    font-size: clamp(20px, 1.6vw, 28px) !important;
+    padding: 14px 18px !important;
+  }
+
+  /* ================= MIDDLE – Content ================= */
+  .story{
+    min-height: 520px !important;
+  }
+
+  .story-year{
+    font-size: clamp(40px, 3.2vw, 64px) !important;
+    border-bottom-width: 8px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .story-title{
+    font-size: clamp(26px, 2vw, 36px) !important;
+    margin-bottom: 16px !important;
+  }
+
+  .story-desc{
+    font-size: clamp(18px, 1.1vw, 22px) !important;
+    line-height: 1.9 !important;
+  }
+
+  /* ================= RIGHT – Image ================= */
+  .stage{
+    min-height: 520px !important;
+    border-radius: 20px !important;
+  }
+
+  .stage img{
+    object-fit: contain !important;
+  }
+}
+
+/* ===================== EXTRA LARGE (2K / 4K) ===================== */
+@media (min-width: 1800px){
+
+  .timeline-wrap{
+    max-width: 68vw !important;
+  }
+
+  .timeline-head{
+    font-size: 60px !important;
+  }
+
+  .story-year{
+    font-size: 72px !important;
+  }
+
+  .story-title{
+    font-size: 50px !important;
+  }
+
+  .story-desc{
+    font-size: 40px !important;
+  }
+
+  .year-item{
+    font-size: 50px !important;
+  }
+}
+
+
+
+/* ===================== ✅ LARGE SCREEN – CELEB / INFLUENCER (nxg) SCALE FIX ===================== */
+/* Paste at VERY END of style.css */
+
+@media (min-width: 1400px){
+
+  /* main container 60% width */
+  .nxg{
+    max-width: 60vw !important;
+    margin: 90px auto 70px !important;
+  }
+
+  /* title bigger */
+  .nxg__title{
+    font-size: clamp(34px, 2.2vw, 52px) !important;
+    margin-bottom: 22px !important;
+  }
+
+  /* tabs slightly bigger */
+  .nxg__tab{
+    font-size: 40px !important;
+    padding: 10px 18px !important;
+    border-radius: 10px !important;
+  }
+
+  /* cards bigger */
+  .nxg__track{ gap: 26px !important; }
+
+  .nxg__card{
+    flex: 0 0 clamp(360px, 22vw, 520px) !important;  /* ✅ bigger cards */
+    border-radius: 18px !important;
+  }
+
+  /* video cards: bigger + still 16:9 */
+  .nxg__card--video{
+    flex: 0 0 clamp(520px, 32vw, 760px) !important;  /* ✅ larger than image cards */
+    aspect-ratio: 16/9 !important;
+  }
+
+  /* dots bigger (optional) */
+  .nxg__dot{
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+
+/* ===================== EXTRA LARGE (2K / 4K) ===================== */
+@media (min-width: 1800px){
+
+  .nxg{ max-width: 58vw !important; }
+
+  .nxg__title{ font-size: 58px !important; }
+
+  .nxg__card{
+    flex-basis: clamp(420px, 20vw, 580px) !important;
+  }
+
+  .nxg__card--video{
+    flex-basis: clamp(620px, 30vw, 920px) !important;
+  }
+}
+
+
+
+
+/* ===================== ✅ LARGE SCREEN – WHERE TO FIND US ===================== */
+/* Paste at VERY END of style.css */
+
+@media (min-width: 1400px) {
+
+  /* Main wrapper: 70% width center */
+  .wf-wrap{
+    max-width: 70vw !important;
+    margin: 120px auto !important;
+  }
+
+  /* Section heading */
+  .wf-title{
+    font-size: clamp(40px, 2.6vw, 56px) !important;
+    margin-bottom: 46px !important;
+  }
+
+  /* Grid spacing */
+  .wf-grid{
+    gap: 70px !important;
+  }
+
+  /* LEFT CONTENT */
+  .wf-copy .wf-kicker{
+    font-size: 35px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .wf-copy .wf-head{
+    font-size: clamp(34px, 2.2vw, 50px) !important;
+    line-height: 1.25 !important;
+    margin-bottom: 22px !important;
+  }
+
+  .wf-copy .wf-desc{
+    font-size: clamp(18px, 1.1vw, 22px) !important;
+    line-height: 1.9 !important;
+  }
+
+  /* CTA Button */
+  .wf-cta{
+    font-size: 18px !important;
+    padding: 16px 36px !important;
+  }
+
+  /* RIGHT IMAGE CARD */
+  .wf-card{
+    max-width: 100% !important;
+    border-radius: 20px !important;
+  }
+
+  .wf-img{
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* ===================== EXTRA LARGE (2K / 4K) ===================== */
+@media (min-width: 1800px){
+
+  .wf-wrap{
+    max-width: 65vw !important;
+  }
+
+  .wf-title{
+    font-size: 60px !important;
+  }
+
+  .wf-copy .wf-head{
+    font-size: 58px !important;
+  }
+
+  .wf-copy .wf-desc{
+    font-size: 40px !important;
+  }
+
+  .wf-cta{
+    font-size: 35px !important;
+    padding: 18px 44px !important;
+  }
+}
+
+
+
+
+/* ===================== ✅ LARGE SCREEN – QUOTE / MESSAGE STRIP ===================== */
+/* Paste at VERY END of style.css */
+
+@media (min-width: 1400px){
+
+  /* Main container – 65% width */
+  .qt-wrap{
+    max-width: 65vw !important;          /* ✅ 65% screen width */
+    padding: 90px 40px 110px !important; /* more breathing space */
+    margin: 120px auto 160px !important;
+  }
+
+  /* Quote circle bigger */
+  .qt-quote{
+    width: 130px !important;
+    height: 130px !important;
+    margin-bottom: 32px !important;
+  }
+
+  /* Quote symbol ( “ ) bigger */
+  .qt-quote span{
+    font-size: 78px !important;
+    top: -6px !important;
+  }
+
+  /* Main heading */
+  .qt-title{
+    font-size: clamp(34px, 2.2vw, 52px) !important;
+    line-height: 1.25 !important;
+    margin-bottom: 22px !important;
+  }
+
+  /* Paragraph text */
+  .qt-desc{
+    max-width: 1000px !important;
+    font-size: clamp(18px, 1.1vw, 22px) !important;
+    line-height: 1.9 !important;
+  }
+}
+
+/* ===================== EXTRA LARGE (2K / 4K) ===================== */
+@media (min-width: 1800px){
+
+  .qt-wrap{
+    max-width: 60vw !important;
+  }
+
+  .qt-title{
+    font-size: 65px !important;
+  }
+
+  .qt-desc{
+    font-size: 50px !important;
+  }
+
+  .qt-quote{
+    width: 170px !important;
+    height: 170px !important;
+  }
+
+  .qt-quote span{
+    font-size: 210px !important;
+  }
+}
+
+
+
+</style>
+
+
+<!-- /* ---------- CELEBRITY GALLERY STYLES ---------- */ -->
+ <!-- /* ===== Celebrity Gallery (scoped: .cg*) ===== */ -->
+<style>
+/* ===== Celeb Media (Images + Videos) - scoped with .nxg ===== */
+.nxg{max-width:1200px;margin:60px auto 40px; padding:0 16px; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial}
+.nxg__title{margin:0 0 14px; text-align:center; font-weight:800; color:#0f172a; font-size:clamp(20px,3.2vw,32px)}
+
+/* Tabs */
+.nxg__tabs{display:flex; gap:10px; justify-content:center; margin:8px 0 18px}
+.nxg__tab{
+  border:1px solid #d1d5db; background:#fff; color:#374151; padding:8px 14px;
+  border-radius:8px; font-weight:600; cursor:pointer; transition:all .2s ease;
+}
+.nxg__tab:hover{transform:translateY(-1px)}
+.nxg__tab.is-active{background:#0b6939; color:#fff; border-color:#0b6939}
+
+.nxg__panel{ /* nothing extra, just scope */ }
+
+.nxg__viewport{overflow:hidden}
+.nxg__track{display:flex;gap:18px;transition:transform .35s ease}
+
+.nxg__card{
+  flex:0 0 clamp(220px, 30vw, 360px);
+  aspect-ratio:4/5;
+  position:relative; border-radius:16px; overflow:hidden;
+  background:#f8fafc; box-shadow:0 10px 22px rgba(0,0,0,.08);
+  transform:translateY(0); transition:transform .35s ease;
+}
+.nxg__card.active{ transform:translateY(-10px) }  /* center item slightly up */
+
+.nxg__img,
+.nxg__video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+
+.nxg__dots{display:flex; justify-content:center; gap:10px; margin-top:14px}
+.nxg__dot{width:10px;height:10px;border-radius:50%;border:2px solid #0b6939;background:transparent;cursor:pointer}
+.nxg__dot.active{background:#0b6939}
+
+/* responsive: एक ही row में shrink हो, scrollbar न आए */
+@media (max-width:900px){ .nxg__card{flex-basis: clamp(220px, 46vw, 320px)} }
+@media (max-width:600px){ .nxg__card{flex-basis: clamp(200px, 80vw, 280px)} }
+
+/* ↓↓↓ ADD these lines to your Celeb Media CSS ↓↓↓ */
+
+/* Video cards: shorter height, never crop */
+.nxg__card--video{ aspect-ratio: 16/9; }           /* smaller height */
+.nxg__video{ object-fit: contain; background:#000; }/* letterbox if needed */
+
+@media (max-width: 900px){
+  .nxg__card--video{ aspect-ratio: 16/9; }         /* keep 16:9 on tablet */
+}
+@media (max-width: 600px){
+  .nxg__card--video{ aspect-ratio: 16/9; }         /* keep 16:9 on mobile */
+}
+</style>
+
+<style>
+  /* ============ WHERE TO FIND US (wf-) ============ */
+.wf-wrap{max-width:1200px;margin:64px auto;padding:0 16px;font-family:"Poppins",system-ui,sans-serif}
+.wf-title{margin:0 0 22px;text-align:center;font-weight:800;color:#222;
+  font-size:clamp(22px,3.2vw,38px);line-height:1.25}
+.wf-grid{display:grid;align-items:center;gap:28px;grid-template-columns:1.05fr .95fr}
+.wf-copy .wf-kicker{color:#c2410c;text-transform:uppercase;font-weight:800;letter-spacing:.08em;
+  font-size:clamp(11px,1vw,13px);margin-bottom:10px}
+.wf-copy .wf-head{margin:0 0 14px;color:#1f2937;font-weight:800;
+  font-size:clamp(22px,3vw,34px);line-height:1.25}
+.wf-copy .wf-desc{margin:0 0 18px;color:#4b5563;font-size:clamp(14px,1.2vw,16px);line-height:1.75}
+/* 🔴 Shop Now button – red gradient + white light hover effect */
+.wf-cta {
+  position: relative;
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff3b3b, #ff6b4a); /* red gradient */
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;                 /* light bahar na nikle */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover par thoda upar lift */
+.wf-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+
+/* ✨ White light strip */
+.wf-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;                      /* start bahar se */
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0)
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+}
+
+/* Hover par light left → right move karegi */
+.wf-cta:hover::before {
+  animation: wfShine 0.9s ease-out;
+}
+
+/* Shine animation */
+@keyframes wfShine {
+  0% {
+    left: -150%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+
+.wf-media{justify-self:end}
+.wf-card{border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.12);
+  border:1px solid #a0a1a3;background:#dbd8d8;max-width:560px}
+.wf-img{display:block;width:100%;height:auto;object-fit:cover}
+
+/* Responsive */
+@media (max-width: 900px){
+  .wf-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .wf-media{justify-self:center}
+  .wf-card{max-width:520px}
+}
+@media (max-width: 640px){
+  .wf-grid{grid-template-columns:1fr}
+  .wf-copy{text-align:left}
+  .wf-media{order:2;justify-self:center}
+  .wf-card{width:100%;max-width:520px}
+}
+</style>
+
+
+<!-- /* ============ QUOTE / MESSAGE STRIP (qt-) ============ */ -->
+<style>
+.qt-wrap{
+  position: relative;
+  max-width: 1100px;
+  margin: 72px auto 110px;     /* नीचे extra space ताकि badge overlap comfortably रहे */
+  padding: 56px 18px 72px;
+  text-align: center;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: #1f2937;
+  background: #fff;
+}
+
+/* quote icon styling */
+.qt-quote{
+  width: 100px;           /* size बढ़ाई */
+  height: 100px;
+  border: 2.5px solid rgba(2,6,23,.25);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 24px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.qt-quote span{
+  font-size: 60px;        /* icon को बड़ा दिखाने के लिए size बढ़ाया */
+  font-family: "Georgia", "Times New Roman", serif; /* classic quote font */
+  color: #0b6939;         /* dark green shade */
+  line-height: 1;
+  position: relative;
+  top: -4px;              /* थोडा ऊपर adjust */
+}
+
+
+.qt-title{
+  margin: 0 0 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  font-size: clamp(22px, 3.2vw, 36px);
+  color: #111827;
+}
+
+.qt-desc{
+  max-width: 820px;
+  margin: 0 auto;
+  line-height: 1.85;
+  font-size: clamp(14px, 1.2vw, 16px);
+  color: #b45309;                 /* हल्का brick/orange जैसा tone */
+}
+
+/* Bottom center logo pill (badge) */
+.qt-badge{
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translate(-50%, 50%);   /* सेक्शन के नीचे थोड़ा बाहर overlap */
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 10px 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.12);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+
+.qt-badge img{
+  height: 28px; width: auto; display: block;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px){
+  .qt-wrap{ margin: 56px auto 96px; padding: 44px 14px 64px; }
+  .qt-quote{ width: 60px; height: 60px; }
+  .qt-quote span{ font-size: 24px; }
+  .qt-badge{ padding: 8px 14px; border-radius: 12px; }
+  .qt-badge img{ height: 24px; }
+}
+</style>
+
+</head>
+
+<body>
+    
+   
+<div id="siteHeader"></div>
+
+
+
+
+
+
+
+<!-- =====================CODE FOR HERO SECTION =============================-->
+<section class="ah-hero">
+  <!-- Full-width Banner -->
+  <div class="ah-hero__media">
+    <img src="/images/aboutus.png" alt="Store / Founder banner">
+  </div>
+
+  <!-- Right-edge card (50% overlap from bottom) -->
+  <div class="ah-hero__card">
+    <div class="ah-hero__tag">ABOUT US</div>
+    <h1 class="ah-hero__title">A Legacy of Authentic Indian Flavors</h1>
+    <p class="ah-hero__text">
+     KC Products is a trusted name from Agra, known for crafting pure, natural, and effective Ayurvedic digestive and wellness formulations. Our journey began with one simple belief —
+    healthy living should be easy, natural, and rooted in purity.
+
+    </p>
+    </div>
+</section>
+
+
+<!-- =========================== CODE FOR PROMISE SECTION =======================-->
+<section class="promise-section">
+  <!-- Left Side Image -->
+  <div class="promise-left">
+    <img src="/images/aboutus1.jpg" alt="Neelam Promise Banner">
+  </div>
+
+  <!-- Right Side Text -->
+  <div class="promise-right">
+    <h2>The KC Promise: Pure Wellness, Pure Ingredients, Pure Care</h2>
+    <p>
+      KC Products began with a simple belief: pure ingredients, honest formulations, and real Ayurvedic wellness for every family. From day one, our mission has been to create digestive and herbal products that are effective, natural, and easy to use in everyday life.
+      One thing that sets us apart is our commitment to small-batch production, ensuring every pack is fresh, clean, and consistent. This approach helps us maintain the same trusted quality for every customer — a promise we proudly uphold.
+      Based in the heritage city of Agra, KC Products has grown far beyond a local brand.
+      Today, we supply our products across India, reaching customers who trust us for pure, reliable, and result-oriented Ayurvedic solutions.
+    </p>
+    <p>Our promise remains simple:
+ <b>Pure, safe, and effective products — delivered with care to homes across the nation.</b></p>
+    
+
+    <!-- Optional Icons or Bullet Points -->
+    <div class="promise-icons">
+      <div><i class="fa-solid fa-cookie-bite"></i> Pure Ayurvedic Ingredients</div>
+      <div><i class="fa-solid fa-seedling"></i> Authentic Herbal Formulations</div>
+      <div><i class="fa-solid fa-pepper-hot"></i> Hygienic, Quality-Assured Preparation</div>
+      <div><i class="fa-solid fa-ice-cream"></i> Trusted Daily Wellness Products</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================== CODE FOR TIME LINE SECTION================================ -->
+<section class="timeline-wrap" id="companyTimeline">
+  <h2 class="timeline-head">K C Products: A Legacy of Passion & Growth</h2>
+
+  <div class="timeline-grid">
+    <!-- LEFT -->
+    <aside class="years">
+      <div class="years-inner" id="tlYears"><!-- injected by JS --></div>
+    </aside>
+
+    <!-- MIDDLE -->
+    <article class="story" aria-live="polite">
+      <span class="story-year" id="tlYear">2012</span>
+      <h3 class="story-title" id="tlTitle">The Grocery Revolution</h3>
+      <p class="story-desc" id="tlDesc">
+        On July 25th, Neelam 7 was launched—introducing a grocery section to provide
+        customers with a one-stop food destination.
+      </p>
+    </article>
+
+    <!-- RIGHT -->
+    <figure class="stage" id="tlStage" aria-hidden="true"></figure>
+  </div>
+</section>
+
+
+
+<!-- ========== CELEBRITY MEDIA (Images + Videos tabs) ========== -->
+<section class="nxg" id="celebMedia">
+  <h2 class="nxg__title">The K C Products Experience – Loved by Celebrities & Influencers</h2>
+
+  <!-- Tabs -->
+  <div class="nxg__tabs" role="tablist" aria-label="Media Tabs">
+    <button id="tabImages" class="nxg__tab is-active" role="tab" aria-selected="true" aria-controls="panelImages">Images</button>
+    <button id="tabVideos" class="nxg__tab" role="tab" aria-selected="false" aria-controls="panelVideos">Videos</button>
+  </div>
+
+  <!-- IMAGES PANEL -->
+  <div id="panelImages" class="nxg__panel" role="tabpanel" aria-labelledby="tabImages">
+    <div class="nxg__viewport">
+      <div id="trackImages" class="nxg__track"><!-- cards injected by JS --></div>
+    </div>
+    <div id="dotsImages" class="nxg__dots" aria-label="Image pagination"><!-- dots injected by JS --></div>
+  </div>
+
+  <!-- VIDEOS PANEL -->
+  <div id="panelVideos" class="nxg__panel" role="tabpanel" aria-labelledby="tabVideos" hidden>
+    <div class="nxg__viewport">
+      <div id="trackVideos" class="nxg__track"><!-- cards injected by JS --></div>
+    </div>
+    <div id="dotsVideos" class="nxg__dots" aria-label="Video pagination"><!-- dots injected by JS --></div>
+  </div>
+</section>
+<!-- ============================================================ -->
+
+
+<!-- CODE FOR WHERE TO FIND US -->
+<section class="wf-wrap" aria-label="Where to Find Us">
+  <h2 class="wf-title">Where to Find Us?</h2>
+
+  <div class="wf-grid">
+    <!-- LEFT: Text -->
+    <div class="wf-copy">
+      <div class="wf-kicker">KC PRODUCTS – Where Purity Meets Convenience
+</div>
+      <h3 class="wf-head">Pan-India Delivery for All Your Digestive & Wellness Needs</h3>
+      <!-- <p class="wf-desc"></p> -->
+      <a class="wf-cta" href="/ourproducts.html">Shop Now</a>
+    </div>
+
+    <!-- RIGHT: Image card -->
+    <div class="wf-media">
+      <figure class="wf-card">
+        <!-- अपनी image का path लगाएँ -->
+        <img class="wf-img" src="/images/kcp1.png" alt="Brand flagship store front view">
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!--  CODE FOR  Quotes -->
+  <section class="qt-wrap" aria-label="A Taste of Home">
+  <div class="qt-quote"><span>“</span></div>
+
+  <h2 class="qt-title">Wellness That Feels Like Home, Wherever You Are</h2>
+
+  <p class="qt-desc">
+    "For years, KC Products has been more than just a brand—it’s a part of your home, a reminder of traditional care, and a trusted name in everyday wellness. Whether you buy our products in your city or order them from across India, we promise to deliver the same purity, the same honesty, and the same natural goodness in every pack.
+  </p>
+
+  <!-- नीचे बीच में छोटा logo pill (इमेज path बदल लें) -->
+  <!-- <div class="qt-badge">
+    <img src="images/neelam-logo.png" alt="Neelam Foodland Logo">
+  </div> -->
+</section>
+
+
+
+
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a2d9d6b52a.js" crossorigin="anonymous"></script>
+
+
+<!--  CODE FOR FOOTER SECTION  -->
+<div id="siteFooter"></div>
+
+
+
+
+<!-- ✅ JS Toggle Script -->
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const sideMenu = document.getElementById('sideMenu');
+  const closeBtn = document.getElementById('closeBtn');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.add('active');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    sideMenu.classList.remove('active');
+  });
+
+  window.addEventListener("load", () => {
+    const elements = document.querySelectorAll(
+      ".menu-section nav, .menu-section .logo img, .menu-section .menu-center ul li, .menu-section .phone"
+    );
+    elements.forEach(el => {
+      el.style.animationPlayState = "running";
+    });
+  });
+
+  // Home link refresh
+  document.addEventListener("DOMContentLoaded", () => {
+    const homeLink = document.querySelector('a[href="home.html"]');
+
+    if (homeLink) {
+      homeLink.addEventListener("click", function (event) {
+        const currentPage = window.location.pathname.split("/").pop();
+
+        if (currentPage === "home.html" || currentPage === "" || currentPage === "index.html") {
+          event.preventDefault();
+          window.location.reload();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          window.location.href = "home.html";
+        }
+      });
+    }
+  });
+</script>
+
+<!-- CODE FOR LOCATION SECTION -->
+<script>
+  function loadUserMap() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const mapFrame = document.getElementById("userLocationMap");
+          mapFrame.src = `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+        },
+        function () {
+          document.getElementById("userLocationMap").src =
+            "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+        }
+      );
+    } else {
+      document.getElementById("userLocationMap").src =
+        "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+    }
+  }
+  loadUserMap();
+</script>
+
+<!-- CODE FOR TIMELINE SECTION -->
+<script>
+  /* ===== DATA (images + text apni hisaab se badlo) ===== */
+  const TIMELINE = [
+    { year: "90's", title: "The Foundation of KC Products",
+      desc: "KC Products began its journey with a simple vision — to provide pure, natural, and effective Ayurvedic digestive solutions. We started small, focusing on authentic herbal recipes passed down through traditional Indian wellness practices.",
+      img: "/images/tmline1.png" },
+    { year: 1992, title: "Introducing Our First Digestive Products",
+      desc: "We launched our initial range of natural digestive aids.This period helped us understand our customers’ needs and refine our formulations using high-quality herbs and small-batch preparation.",
+      img: "/images/tmline2.png" },
+    { year: 1993, title: "Launching Our Signature Ayurvedic Blends",
+      desc: "A major milestone year — KC Products introduced its now-popular formulations:Heeng Vati, Anardana Punch, Hajma Gas Paas Churan,Shoodhi Harr.   These blends quickly became trusted household remedies for digestion and wellness.",
+      img: "/images/tmline3.png" },
+    { year: 1994, title: "Improving Quality & Production Standards",
+      desc: "We upgraded our manufacturing process with improved hygiene, ingredient selection, and modern equipment.This ensured consistency, safety, and purity in every pack.",
+      img: "/images/tmline4.png" },
+    { year: 1995, title: "Growing Customer Trust",
+      desc: "KC Products expanded its presence across Agra and nearby regions.Positive customer feedback and word-of-mouth helped our brand earn a strong reputation for honest formulations and real results.",
+      img: "/images/tmline5.png" },
+    { year: 1996, title: "Expanding Our Reach",
+      desc: "Demand for our Ayurvedic products continued to grow, helping us connect with more retail stores, distributors, and wellness outlets across India.This year marked KC Products’ entry into wider markets.",
+      img: "/images/tmline6.jpg" },
+    { year: 1997, title: "Pan-India Supply Begins",
+      desc: "KC Products officially became a national-level supplier, delivering herbal digestive solutions across multiple states.Our products gained nationwide recognition for quality and effectiveness..",
+      img: "/images/tmline7.png" },
+    { year: 1998, title: "KC Products Goes Digital",
+      desc: "We embraced the online marketplace, making our complete range available across India with fast, reliable doorstep delivery. Now, customers from any region can access pure, trustworthy Ayurvedic wellness with just a click.",
+      img: "/images/tmline8.png" }  
+  ];
+
+  /* ===== Build UI ===== */
+  const yearsBox   = document.getElementById("tlYears");
+  const storyYear  = document.getElementById("tlYear");
+  const storyTitle = document.getElementById("tlTitle");
+  const storyDesc  = document.getElementById("tlDesc");
+  const stage      = document.getElementById("tlStage");
+
+  yearsBox.innerHTML = TIMELINE.map((s,i)=>`
+    <div class="year-item" data-index="${i}" role="button" tabindex="0" aria-label="Go to ${s.year}">
+      ${s.year}
+    </div>
+  `).join("");
+
+  stage.innerHTML = TIMELINE.map((s,i)=>`<img src="${s.img}" alt="${s.title}" ${i===0?'class="active"':''}>`).join("");
+
+  const yearEls = [...yearsBox.querySelectorAll(".year-item")];
+  const imgs    = [...stage.querySelectorAll("img")];
+
+  let idx = 0;
+  const SPEED = 4000;
+  let timer = null;
+
+  function setActive(n){
+    idx = (n + TIMELINE.length) % TIMELINE.length;
+    yearEls.forEach((el,i)=> el.classList.toggle("active", i===idx));
+    const s = TIMELINE[idx];
+    storyYear.textContent  = s.year;
+    storyTitle.textContent = s.title;
+    storyDesc.textContent  = s.desc;
+    imgs.forEach((im,i)=> im.classList.toggle("active", i===idx));
+  }
+  function autoPlay(){
+    clearInterval(timer);
+    timer = setInterval(()=> setActive(idx+1), SPEED);
+  }
+
+  // init
+  setActive(0);
+  autoPlay();
+
+  // click / keyboard
+  yearsBox.addEventListener("click", e=>{
+    const it = e.target.closest(".year-item");
+    if(!it) return;
+    setActive(+it.dataset.index);
+    autoPlay();
+  });
+  yearsBox.addEventListener("keydown", e=>{
+    if(e.key==="Enter"||e.key===" "){
+      const it = document.activeElement.closest(".year-item");
+      if(it){ setActive(+it.dataset.index); autoPlay(); e.preventDefault(); }
+    }
+  });
+</script>
+
+
+
+<!-- 🌿 Floating WhatsApp Button -->
+<a href="https://wa.me/919837340405" 
+   class="whatsapp-float" 
+   target="_blank" 
+   aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+
+
+<!-- CODE FOR CELEBRATY SECTION -->
+
+<script>
+/* ===== Data: अपने paths यहां डालो ===== */
+const NXG_IMAGES = [
+  { src: "/images/celeb1.jpeg", alt: "Celebrity with founder 1" },
+  // { src: "images/celeb2.jpeg", alt: "Celebrity with founder 2" },
+  // { src: "images/celeb3.jpeg", alt: "Celebrity with founder 3" },
+  // { src: "images/celeb4.jpeg", alt: "Celebrity with founder 4" },
+];
+
+const NXG_VIDEOS = [
+  { src: "/images/video1.mp4", poster: "/videos/poster1.jpg", alt: "In-store visit" },
+  { src: "/images/video2.mp4", poster: "/videos/poster2.jpg", alt: "Interview moment" },
+];
+
+/* ===== Refs ===== */
+const tabImages  = document.getElementById("tabImages");
+const tabVideos  = document.getElementById("tabVideos");
+const panelImages= document.getElementById("panelImages");
+const panelVideos= document.getElementById("panelVideos");
+
+const trackImages= document.getElementById("trackImages");
+const dotsImages = document.getElementById("dotsImages");
+const trackVideos= document.getElementById("trackVideos");
+const dotsVideos = document.getElementById("dotsVideos");
+
+let idxImg = 0, idxVid = 0;
+let cardsImg = [], cardsVid = [];
+
+/* ===== Build UI ===== */
+function buildImages(){
+  trackImages.innerHTML = NXG_IMAGES.map((it,i)=> `
+    <figure class="nxg__card ${i===idxImg?'active':''}" data-i="${i}">
+      <img class="nxg__img" src="${it.src}" alt="${it.alt||''}" loading="lazy">
+    </figure>
+  `).join('');
+  dotsImages.innerHTML = NXG_IMAGES.map((_,i)=> `
+    <button class="nxg__dot ${i===idxImg?'active':''}" data-i="${i}" aria-label="Go to image ${i+1}"></button>
+  `).join('');
+  cardsImg = [...trackImages.children];
+  cardsImg.forEach(c => c.onclick = ()=> goToImage(+c.dataset.i));
+  dotsImages.querySelectorAll('.nxg__dot').forEach(d => d.onclick = ()=> goToImage(+d.dataset.i));
+  snap('img');
+}
+
+function buildVideos(){
+  trackVideos.innerHTML = NXG_VIDEOS.map((it,i)=> `
+    <figure class="nxg__card nxg__card--video ${i===idxVid?'active':''}" data-i="${i}">
+      <video class="nxg__video" controls preload="metadata" poster="${it.poster||''}">
+        <source src="${it.src}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </figure>
+  `).join('');
+  dotsVideos.innerHTML = NXG_VIDEOS.map((_,i)=> `
+    <button class="nxg__dot ${i===idxVid?'active':''}" data-i="${i}" aria-label="Go to video ${i+1}"></button>
+  `).join('');
+  cardsVid = [...trackVideos.children];
+  cardsVid.forEach(c => c.onclick = ()=> goTo('vid', +c.dataset.i));
+  dotsVideos.querySelectorAll('.nxg__dot').forEach(d => d.onclick = ()=> goTo('vid', +d.dataset.i));
+  snap('vid');
+}
+
+/* ===== Center the active card ===== */
+function snap(which){
+  const track = which==='img' ? trackImages : trackVideos;
+  const idx   = which==='img' ? idxImg      : idxVid;
+  const cards = which==='img' ? cardsImg    : cardsVid;
+  if(!cards.length) return;
+  const cardW = cards[0].getBoundingClientRect().width;
+  const gap   = parseFloat(getComputedStyle(track).gap) || 18;
+  const viewW = track.parentElement.getBoundingClientRect().width;
+  const step  = cardW + gap;
+  const left  = idx * step;
+  const offset = (viewW - cardW)/2 - left;
+  track.style.transform = `translateX(${offset}px)`;
+}
+
+/* ===== Image wrap with smooth slide (last → first, first → last) ===== */
+function goToImage(target){
+  const last = NXG_IMAGES.length - 1;
+
+  // normal move (no wrap)
+  if (Math.abs(target - idxImg) === 1) {
+    idxImg = target;
+    updateImagesUI();
+    snap('img');
+    return;
+  }
+
+  // WRAP: last -> first (slide forward)
+  if (idxImg === last && target === 0) {
+    const firstClone = cardsImg[0].cloneNode(true);
+    trackImages.appendChild(firstClone);
+    const cards = [...trackImages.children];
+
+    // animate to virtual index (last + 1)
+    const prevTransition = trackImages.style.transition;
+    trackImages.style.transition = 'transform .35s ease';
+    const cardW = cards[0].getBoundingClientRect().width;
+    const gap   = parseFloat(getComputedStyle(trackImages).gap) || 18;
+    const viewW = trackImages.parentElement.getBoundingClientRect().width;
+    const step  = cardW + gap;
+    const left  = (last + 1) * step;
+    const offset = (viewW - cardW)/2 - left;
+    requestAnimationFrame(()=> {
+      trackImages.style.transform = `translateX(${offset}px)`;
+    });
+
+    trackImages.addEventListener('transitionend', function handler(){
+      trackImages.removeEventListener('transitionend', handler);
+      // reset to real first without animation
+      trackImages.style.transition = 'none';
+      firstClone.remove();
+      idxImg = 0;
+      updateImagesUI();
+      snap('img');
+      // restore transition
+      void trackImages.offsetWidth; // reflow
+      trackImages.style.transition = prevTransition || 'transform .35s ease';
+    });
+    return;
+  }
+
+  // WRAP: first -> last (slide backward)
+  if (idxImg === 0 && target === last) {
+    const lastClone = cardsImg[cardsImg.length - 1].cloneNode(true);
+    trackImages.insertBefore(lastClone, trackImages.firstChild);
+    const cards = [...trackImages.children];
+
+    // jump instantly to position of virtual index (-1), then animate to real last
+    const prevTransition = trackImages.style.transition;
+    trackImages.style.transition = 'none';
+    const cardW = cards[0].getBoundingClientRect().width;
+    const gap   = parseFloat(getComputedStyle(trackImages).gap) || 18;
+    const viewW = trackImages.parentElement.getBoundingClientRect().width;
+    const step  = cardW + gap;
+    const leftVirtual  = 0 * step; // because our virtual -1 is now at index 0
+    const offsetVirtual = (viewW - cardW)/2 - leftVirtual;
+    trackImages.style.transform = `translateX(${offsetVirtual}px)`;
+
+    // next frame, animate to real "last"
+    requestAnimationFrame(()=>{
+      trackImages.style.transition = 'transform .35s ease';
+      const leftReal = last * step;
+      const offsetReal = (viewW - cardW)/2 - leftReal;
+      trackImages.style.transform = `translateX(${offsetReal}px)`;
+    });
+
+    trackImages.addEventListener('transitionend', function handler(){
+      trackImages.removeEventListener('transitionend', handler);
+      // cleanup
+      lastClone.remove();
+      idxImg = last;
+      updateImagesUI();
+      snap('img');
+      trackImages.style.transition = prevTransition || 'transform .35s ease';
+    });
+    return;
+  }
+
+  // any other non-adjacent jump → set directly
+  idxImg = target;
+  updateImagesUI();
+  snap('img');
+}
+
+function updateImagesUI(){
+  cardsImg = [...trackImages.children]; // refresh if we cloned/removed
+  cardsImg.forEach((c,n)=> c.classList.toggle('active', n===idxImg));
+  dotsImages.querySelectorAll('.nxg__dot').forEach((d,n)=> d.classList.toggle('active', n===idxImg));
+}
+
+/* ===== Videos (no wrap trick needed) ===== */
+function goTo(which, i){
+  if(which==='vid'){
+    idxVid = (i + NXG_VIDEOS.length) % NXG_VIDEOS.length;
+    trackVideos.querySelectorAll('video').forEach(v => v.pause());
+    cardsVid.forEach((c,n)=> c.classList.toggle('active', n===idxVid));
+    dotsVideos.querySelectorAll('.nxg__dot').forEach((d,n)=> d.classList.toggle('active', n===idxVid));
+    snap('vid');
+  }
+}
+
+/* ===== Tabs ===== */
+function switchTab(to){
+  const imgActive = (to==='images');
+  tabImages.classList.toggle('is-active', imgActive);
+  tabVideos.classList.toggle('is-active', !imgActive);
+  panelImages.hidden = !imgActive;
+  panelVideos.hidden = imgActive;
+  if(imgActive) trackVideos.querySelectorAll('video').forEach(v => v.pause());
+  setTimeout(()=> (imgActive ? snap('img') : snap('vid')), 0);
+}
+
+tabImages.addEventListener('click', ()=> switchTab('images'));
+tabVideos.addEventListener('click', ()=> switchTab('videos'));
+window.addEventListener('resize', ()=>{ snap('img'); snap('vid'); });
+
+/* init */
+document.addEventListener('DOMContentLoaded', ()=>{
+  buildImages();
+  buildVideos();
+  switchTab('images'); // default
+});
+</script>
+
+</script>
+
+
+<script src="includes.js"></script>
+
+</body>
+</html>

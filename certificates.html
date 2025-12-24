@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificates</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    
+/* =========================🌿 Floating WhatsApp Icon ============================== */
+.whatsapp-float {
+  position: fixed !important;     /* <<< SCROLL KE BAAD BHI FIXED */
+  bottom: 20px;
+  right: 20px;
+
+  width: 55px;
+  height: 55px;
+  background-color: #25D366;
+  color: white;
+
+  border-radius: 50%;
+  text-align: center;
+  font-size: 28px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  z-index: 999999 !important;     /* <<< HAR CHEEZ KE UPAR DIKHNE KE LIYE */
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.whatsapp-float:hover {
+  background-color: #1ebe57;
+  transform: scale(1.1);
+}
+
+/* Mobile view */
+@media (max-width: 992px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+</style>
+
+<style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5faf7;
+      color: #222;
+    }
+
+    /* ================= CERTIFICATES SECTION ================ */
+    .certificates-section {
+      max-width: 1200px;
+      margin: 80px auto 60px;        /* space below your navbar */
+      padding: 0 6%;
+    }
+
+    .cert-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .cert-header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #d62828;
+      margin-bottom: 10px;
+    }
+
+    .cert-header p {
+      font-size: 1.4rem;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 24px 24px;
+      background: #f9f7f7;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    /* Alternate layout: image right, text left on desktop/tablet */
+    .cert-item.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .cert-img {
+      flex: 1 1 45%;
+      max-width: 460px;
+    }
+
+    .cert-img img {
+      width: 100%;
+      height: 280px;
+      display: block;
+      border-radius: 12px;
+      border: 2px solid #f3f3f3;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+      object-fit: contain;           /* image fully visible (no crop) */
+      background: #f9f7f7;           /* white behind transparent areas */
+    }
+
+    .cert-content {
+      flex: 1 1 55%;
+    }
+
+    .cert-content h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .cert-meta {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 12px;
+    }
+
+    .cert-content p {
+      font-size: 1.2rem;
+      color: #444;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .cert-points {
+      list-style: none;
+      margin-top: 6px;
+      padding-left: 0;
+    }
+
+    .cert-points li {
+      font-size: 0.9rem;
+      color: #333;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cert-points li i {
+      font-size: 0.9rem;
+      color: #0a6939;
+      margin-top: 3px;
+    }
+
+    .cert-tag {
+      display: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffe8e8;
+      color: #d62828;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ================== RESPONSIVE ================== */
+
+    /* Tablet (768–1024): still side-by-side, just slightly tighter */
+    @media (max-width: 1024px) {
+      .certificates-section {
+        padding: 0 4%;
+      }
+
+      .cert-item {
+        gap: 24px;
+        padding: 20px 18px;
+      }
+
+      .cert-header h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Mobile (<768): image top, text below for every block */
+    @media (max-width: 767px) {
+      .certificates-section {
+        margin-top: 60px;
+        padding: 0 4%;
+      }
+
+      .cert-item,
+      .cert-item.reverse {
+        flex-direction: column;      /* image & text stack */
+        align-items: flex-start;
+      }
+
+      .cert-img,
+      .cert-content {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .cert-item {
+        padding: 18px 14px;
+        gap: 18px;
+      }
+
+      .cert-header h1 {
+        font-size: 1.9rem;
+      }
+    }
+
+    /* Very small phones */
+    @media (max-width: 480px) {
+      .cert-header h1 {
+        font-size: 1.7rem;
+      }
+
+      .cert-content h2 {
+        font-size: 1.25rem;
+      }
+    }
+
+
+/* ===================== ✅ LARGE SCREEN – CERTIFICATES SCALE FIX ===================== */
+/* Paste at VERY END of style.css */
+
+@media (min-width: 1400px) {
+
+  /* 🔹 Main section width (70–80%) */
+  .certificates-section {
+    max-width: 75vw !important;
+    padding: 0 4% !important;
+    margin-top: 100px !important;
+  }
+
+  /* 🔹 Header spacing */
+  .cert-header {
+    margin-bottom: 60px !important;
+  }
+
+  /* 🔹 Main heading */
+  .cert-header h1 {
+    font-size: 3.2rem !important;
+    margin-bottom: 18px !important;
+  }
+
+  /* 🔹 Subtext */
+  .cert-header p {
+    font-size: 1.6rem !important;
+    max-width: 900px !important;
+    line-height: 1.8 !important;
+  }
+
+  /* 🔹 Each certificate card */
+  .cert-item {
+    gap: 60px !important;
+    padding: 40px 44px !important;
+    border-radius: 22px !important;
+  }
+
+  /* 🔹 Image container bigger */
+  .cert-img {
+    max-width: 520px !important;
+    flex: 1 1 45% !important;
+  }
+
+  .cert-img img {
+    height: 340px !important;
+    border-radius: 16px !important;
+  }
+
+  /* 🔹 Text container */
+  .cert-content {
+    flex: 1 1 55% !important;
+  }
+
+  /* 🔹 Certificate title */
+  .cert-content h2 {
+    font-size: 2.1rem !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* 🔹 Paragraph text */
+  .cert-content p {
+    font-size: 1.35rem !important;
+    line-height: 1.85 !important;
+    margin-bottom: 14px !important;
+  }
+}
+
+/* ===================== EXTRA LARGE (2K / 4K) ===================== */
+@media (min-width: 1800px) {
+
+  .certificates-section {
+    max-width: 80vw !important;
+  }
+
+  .cert-header h1 {
+    font-size: 4.8rem !important;
+  }
+
+  .cert-header p {
+    font-size: 2.8rem !important;
+  }
+
+  .cert-item {
+    padding: 50px 60px !important;
+    gap: 70px !important;
+  }
+
+  .cert-img img {
+    height: 540px !important;
+  }
+
+  .cert-content h2 {
+    font-size: 3.8rem !important;
+  }
+
+  .cert-content p {
+    font-size: 3.5rem !important;
+  }
+}
+
+
+
+  </style>
+
+</head>
+
+<body>
+
+
+ <div id="siteHeader"></div>
+
+
+
+  <!-- ============== CERTIFICATES SECTION ============== -->
+  <section class="certificates-section">
+    <div class="cert-header">
+      <h1>Our Certificates</h1>
+      <p>
+        <strong>K C Products </strong> is committed to quality, safety and authenticity.  
+        Below are some of our key certifications that validate our manufacturing standards and compliance.
+      </p>
+    </div>
+
+    <div class="cert-list">
+      <!-- CERTIFICATE 1 – image left, text right -->
+      <div class="cert-item">
+        <div class="cert-img">
+          <!-- 🔁 Replace with your actual certificate image -->
+          <img src="/images/gmp_logo1.png" alt="GMP Certificate">
+        </div>
+        <div class="cert-content">
+          <!-- <span class="cert-tag">Food Safety</span> -->
+          <h2>Good Manufacturing Practice</h2>
+          <!-- <div class="cert-meta">License No.: XXXXXXXX • Issued by FSSAI, Govt. of India</div> -->
+          <p>
+            <strong><i>Good Manufacturing Practice (GMP) Certification</i></strong> confirms that <b>K C Products</b> follows globally accepted standards in safety, hygiene, and product quality throughout the manufacturing process. </p>
+          <p>Our facility maintains strict cleanliness, sanitized equipment, and structured operational workflows. All raw materials are sourced, stored, and processed under monitored conditions to avoid contamination.</p>
+          <p>The certification guarantees that workers are trained, the production area is regularly inspected, and processes follow validated protocols.</p>
+          <p>Every stage — from ingredient handling to packaging — is supervised under GMP norms.
+            This certification reflects our commitment to delivering safe, consistent, and authentic ayurvedic products. It also assures customers and distributors that the products meet regulatory and international hygiene standards.</p>
+            <p>GMP compliance elevates product reliability and strengthens trust in our brand across India.</p>
+          <!-- <ul class="cert-points">
+            <li><i class="fa-solid fa-circle-check"></i> Compliance with national food safety guidelines.</li>
+            <li><i class="fa-solid fa-circle-check"></i> Regular inspections and hygiene checks.</li>
+            <li><i class="fa-solid fa-circle-check"></i> Approved facility for production and packaging.</li>
+          </ul> -->
+        </div>
+
+        
+      </div>
+
+      <!-- CERTIFICATE 2 – image right, text left -->
+      <div class="cert-item reverse">
+        <div class="cert-img">
+          <!-- 🔁 Replace with your second certificate image -->
+          <img src="/images/qa_logo1.png" alt="Quality Certificate">
+        </div>
+        <div class="cert-content">
+          <!-- <span class="cert-tag">Quality Assurance</span> -->
+          <h2>Quality & Manufacturing Certification</h2>
+          <!-- <div class="cert-meta">Certificate No.: XXXX • Recognized Quality Standard</div> -->
+          <p><strong><i>The Quality Assurance (QA) Certificate</i></strong> validates that <b>K C Products</b> meets stringent quality benchmarks across its entire production cycle.
+              It ensures that our products are tested for purity, potency, safety, and shelf stability before reaching customers.</p>
+          <p>This certificate recognizes that our formulations follow standardized processes with consistent outcomes.
+            Every ingredient undergoes quality checks, verified documentation, and batch-wise inspections.</p>  
+            <p>The QA system tracks every step — procurement, blending, filling, and packaging — to identify and eliminate deviations.</p>
+            <p>Our laboratory and quality team maintain complete testing transparency and record-keeping.
+              This certification reflects our excellence in delivering dependable, effective, and trustworthy ayurvedic products.</p>  
+            <p>It strengthens consumer confidence and showcases our dedication to maintaining high standards every day.</p>  
+     
+        </div>
+      </div>
+
+           <!-- CERTIFICATE 1 – image left, text right -->
+      <div class="cert-item">
+        <div class="cert-img">
+          <!-- 🔁 Replace with your actual certificate image -->
+          <img src="/images/io_logo1.png" alt="India Organic Certificate">
+        </div>
+        <div class="cert-content">
+          <span class="cert-tag"></span>
+          <h2>India Organic</h2>
+          <!-- <div class="cert-meta">License No.: XXXXXXXX • Issued by FSSAI, Govt. of India</div> -->
+          <p>
+            <strong><i>The India Organic Certificate</i></strong> is awarded to brands that comply with organic farming and processing standards set by the Government of India.
+            This certification ensures that the herbs and plant-based ingredients used by <b>K C Products</b> are cultivated without chemical fertilizers, pesticides, or synthetic additives.</p>
+            <p>It verifies that every raw material originates from certified organic farms with monitored soil and water quality.
+              The certification guarantees clean, natural, and eco-friendly production practices.
+              It confirms that our processing, storage, and packaging avoid contamination from non-organic substances.</p>
+              <p>The India Organic mark assures customers that the product is authentically organic and safe for wellness use.
+                It strengthens our brand’s commitment to purity, sustainability, and earth-friendly manufacturing.
+                Through this certification, we ensure that nature’s goodness reaches consumers in its most authentic form.</p>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<!-- FOOTER -->
+<div id="siteFooter"></div>
+
+
+<!-- MENU / ANIMATION -->
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const sideMenu = document.getElementById('sideMenu');
+  const closeBtn = document.getElementById('closeBtn');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.add('active');
+  });
+  closeBtn.addEventListener('click', () => {
+    sideMenu.classList.remove('active');
+  });
+
+  window.addEventListener("load", () => {
+    const elements = document.querySelectorAll(
+      ".menu-section nav, .menu-section .logo img, .menu-section .menu-center ul li, .menu-section .phone"
+    );
+    elements.forEach(el => {
+      el.style.animationPlayState = "running";
+    });
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuLinks = document.querySelectorAll('.menu-center ul li a, .side-menu ul li a');
+    menuLinks.forEach(link => {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = link.getAttribute("href");
+        if (!target) return;
+        const currentPage = window.location.pathname.split("/").pop();
+        const targetPage = target.split("/").pop();
+        if (currentPage === targetPage) {
+          window.location.reload();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          window.location.href = target;
+        }
+      });
+    });
+  });
+</script>
+
+<!-- LOCATION -->
+<script>
+  function loadUserMap() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          const lat = pos.coords.latitude, lon = pos.coords.longitude;
+          document.getElementById("userLocationMap").src =
+            `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+        },
+        function () {
+          document.getElementById("userLocationMap").src =
+            "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+        }
+      );
+    } else {
+      document.getElementById("userLocationMap").src =
+        "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+    }
+  }
+  loadUserMap();
+</script>
+
+
+
+
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919837340405" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<script src="includes.js"></script>
+</body>
+</html>

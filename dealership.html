@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dealership</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="index.html">
+  <link rel="stylesheet" href="aboutus.html">
+  <link rel="stylesheet" href="contactus.html">
+  <link rel="stylesheet" href="ourproducts.html">
+    
+  
+<!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for phone icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+/* =========================🌿 Floating WhatsApp Icon ============================== */
+.whatsapp-float {
+  position: fixed !important;     /* <<< SCROLL KE BAAD BHI FIXED */
+  bottom: 20px;
+  right: 20px;
+
+  width: 55px;
+  height: 55px;
+  background-color: #25D366;
+  color: white;
+
+  border-radius: 50%;
+  text-align: center;
+  font-size: 28px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  z-index: 999999 !important;     /* <<< HAR CHEEZ KE UPAR DIKHNE KE LIYE */
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.whatsapp-float:hover {
+  background-color: #1ebe57;
+  transform: scale(1.1);
+}
+
+/* Mobile view */
+@media (max-width: 992px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+</style>
+
+<style>
+  .dealership-form-section {
+    padding: 60px 20px;
+    background: #f9fafb;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .dealer-container {
+    max-width: 700px;
+   background-color: #d3d3d9;
+    margin: 0 auto;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .dealer-heading {
+    text-align: center;
+    color: #f61212;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .dealer-subtext {
+    text-align: center;
+    color: #555;
+    font-size: 15px;
+    margin-bottom: 25px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+  }
+
+  label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  input {
+    padding: 10px 14px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus {
+    border-color: #0b6939;
+    outline: none;
+  }
+
+  .address-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .submit-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #c62828, #e53935);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
+}
+
+/* ✨ White light sweep animation */
+.submit-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: all 0.5s ease;
+}
+
+.submit-btn:hover::before {
+  left: 120%;
+}
+
+
+  .form-message {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 15px;
+  }
+
+  @media (max-width: 600px) {
+    .dealer-container {
+      padding: 30px 20px;
+    }
+  }
+
+
+/* ===================== ✅ LARGE SCREEN – DEALERSHIP FORM SCALE FIX ===================== */
+/* Paste at VERY END of style.css */
+
+@media (min-width: 1400px) {
+
+  /* Section spacing */
+  .dealership-form-section {
+    padding: 90px 20px !important;
+  }
+
+  /* 🔹 Main container – 70% width */
+  .dealer-container {
+    max-width: 70vw !important;
+    padding: 70px 70px !important;
+    border-radius: 20px !important;
+  }
+
+  /* 🔹 Heading */
+  .dealer-heading {
+    font-size: 42px !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* 🔹 Sub text */
+  .dealer-subtext {
+    font-size: 20px !important;
+    margin-bottom: 40px !important;
+  }
+
+  /* 🔹 Labels */
+  .dealer-container label {
+    font-size: 18px !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* 🔹 Inputs & placeholders */
+  .dealer-container input {
+    font-size: 18px !important;
+    padding: 16px 18px !important;
+    border-radius: 10px !important;
+  }
+
+  /* 🔹 Grid spacing */
+  .address-grid {
+    gap: 26px !important;
+  }
+
+  /* 🔹 Submit Button */
+  .submit-btn {
+    font-size: 20px !important;
+    padding: 18px 22px !important;
+    border-radius: 10px !important;
+    margin-top: 22px !important;
+  }
+
+  /* 🔹 Success / error message */
+  .form-message {
+    font-size: 18px !important;
+    margin-top: 20px !important;
+  }
+}
+
+/* ===================== EXTRA LARGE SCREENS (2K / 4K) ===================== */
+@media (min-width: 1800px) {
+
+  .dealer-container {
+    max-width: 65vw !important;
+    padding: 80px 90px !important;
+  }
+
+  .dealer-heading {
+    font-size: 55px !important;
+  }
+
+  .dealer-subtext {
+    font-size: 35px !important;
+  }
+
+  .dealer-container label {
+    font-size: 35px !important;
+  }
+
+  .dealer-container input {
+    font-size: 30px !important;
+    padding: 18px 20px !important;
+  }
+
+  .submit-btn {
+    font-size: 40px !important;
+    padding: 20px 26px !important;
+  }
+}
+
+
+
+
+</style>
+
+<body>
+    
+  <div id="siteHeader"></div>
+
+
+<!-- 🌿 DEALERSHIP FORM SECTION -->
+<section class="dealership-form-section">
+  <div class="dealer-container">
+    <h2 class="dealer-heading">Dealership Enquiry Form</h2>
+    <p class="dealer-subtext">Please fill out the form below and we’ll get back to you shortly.</p>
+
+    <form id="dealershipForm" class="dealer-form" onsubmit="return handleDealershipSubmit(event)">
+      <!-- Name -->
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name" />
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number" pattern="[0-9]{10}" />
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email ID *</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your email" />
+      </div>
+
+      <!-- Address Details -->
+      <div class="address-grid">
+        <div class="form-group">
+          <label for="city">City *</label>
+          <input type="text" id="city" name="city" required placeholder="Enter city name" />
+        </div>
+
+        <div class="form-group">
+          <label for="locality">Locality *</label>
+          <input type="text" id="locality" name="locality" required placeholder="Enter locality" />
+        </div>
+
+        <div class="form-group">
+          <label for="district">District *</label>
+          <input type="text" id="district" name="district" required placeholder="Enter district" />
+        </div>
+
+        <div class="form-group">
+          <label for="state">State *</label>
+          <input type="text" id="state" name="state" required placeholder="Enter state" />
+        </div>
+
+        <div class="form-group">
+          <label for="pincode">Pin Code *</label>
+          <input type="text" id="pincode" name="pincode" required placeholder="Enter pin code" pattern="[0-9]{6}" />
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+
+    <!-- Success Message -->
+    <p id="formMessage" class="form-message"></p>
+  </div>
+</section>
+
+<!--  CODE FOR FOOTER SECTION  -->
+<div id="siteFooter"></div>
+
+
+
+
+<!-- ✅ JS Toggle Script -->
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const sideMenu = document.getElementById('sideMenu');
+  const closeBtn = document.getElementById('closeBtn');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.add('active');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    sideMenu.classList.remove('active');
+  });
+
+  window.addEventListener("load", () => {
+    const elements = document.querySelectorAll(
+      ".menu-section nav, .menu-section .logo img, .menu-section .menu-center ul li, .menu-section .phone"
+    );
+    elements.forEach(el => {
+      el.style.animationPlayState = "running";
+    });
+  });
+
+  // Home link refresh
+  document.addEventListener("DOMContentLoaded", () => {
+    const homeLink = document.querySelector('a[href="/home.html"]');
+
+    if (homeLink) {
+      homeLink.addEventListener("click", function (event) {
+        const currentPage = window.location.pathname.split("/").pop();
+
+        if (currentPage === "/home.html" || currentPage === "" || currentPage === "/index.html") {
+          event.preventDefault();
+          window.location.reload();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          window.location.href = "/home.html";
+        }
+      });
+    }
+  });
+</script>
+
+<!-- CODE FOR LOCATION SECTION -->
+<script>
+  function loadUserMap() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const mapFrame = document.getElementById("userLocationMap");
+          mapFrame.src = `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+        },
+        function () {
+          document.getElementById("userLocationMap").src =
+            "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+        }
+      );
+    } else {
+      document.getElementById("userLocationMap").src =
+        "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+    }
+  }
+  loadUserMap();
+</script>
+
+<!-- ✅ EmailJS SDK (add this BEFORE the form submit script) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function () {
+    // ⛔️ Yahan apna EmailJS public key daalo (Account → API Keys)
+    emailjs.init("iGSHsgTYbTWNLalqA");
+  })();
+</script>
+
+
+<!-- 🌿 FORM SUBMIT SCRIPT -->
+<script>
+  function handleDealershipSubmit(event) {
+    event.preventDefault();
+
+    const form    = document.getElementById("dealershipForm");
+    const message = document.getElementById("formMessage");
+
+    // Collect data from form
+    const data = {
+      name:     form.name.value.trim(),
+      phone:    form.phone.value.trim(),
+      email:    form.email.value.trim(),
+      city:     form.city.value.trim(),
+      locality: form.locality.value.trim(),
+      district: form.district.value.trim(),
+      state:    form.state.value.trim(),
+      pincode:  form.pincode.value.trim()
+    };
+
+    // 🛡 Basic required-field validation (extra safety)
+    if (
+      !data.name || !data.phone || !data.email ||
+      !data.city || !data.locality || !data.district ||
+      !data.state || !data.pincode
+    ) {
+      message.textContent = "⚠️ Please fill all required fields.";
+      message.style.color = "#c62828";
+      return false;
+    }
+
+    console.log("Dealership Form Submitted:", data);
+
+    // 🔹 EmailJS template params
+    //  👉 Inko apne EmailJS template ke field names ke saath map kar lena
+    const templateParams = {
+  dealer_name:  form.name.value,
+  dealer_phone: form.phone.value,
+  dealer_email: form.email.value,
+  city:         form.city.value,
+  locality:     form.locality.value,
+  district:     form.district.value,
+  state:        form.state.value,
+  pincode:      form.pincode.value,
+  submitted_at: new Date().toLocaleString(),
+  // page_url:     window.location.href,
+  to_email: "nanda.in17022000@gmail.com"   // Owner's email
+};
+
+
+    // ⛔️ Yahan apna EmailJS Service ID & Template ID daalo
+    const EMAILJS_SERVICE_ID  = "service_uymbexz";
+    const EMAILJS_TEMPLATE_ID = "template_j904tl4";
+
+    if (typeof emailjs === "undefined") {
+      console.error("EmailJS not loaded");
+      message.textContent = "❌ Email service not available. Please try again later.";
+      message.style.color = "#c62828";
+      return false;
+    }
+
+    // ✅ Frontend se direct mail trigger
+    emailjs
+      .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+      .then(function () {
+        // UI success state
+        message.textContent =
+          "✅ Thank you! Your dealership request has been submitted successfully.";
+        message.style.color = "#0b6939";
+
+        // Form reset
+        form.reset();
+      })
+      .catch(function (error) {
+        console.error("EmailJS error:", error);
+        message.textContent =
+          "❌ Something went wrong while sending your request. Please try again.";
+        message.style.color = "#c62828";
+      });
+
+    return false; // prevent default submit navigation
+  }
+</script>
+
+
+<!-- 🌿 Floating WhatsApp Button -->
+<a href="https://wa.me/9837340405" 
+   class="whatsapp-float" 
+   target="_blank" 
+   aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<script src="includes.js"></script>
+
+</body>
+</html>

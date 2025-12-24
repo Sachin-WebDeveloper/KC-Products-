@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digestive Products</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+ <script src="/data/products-data.js"></script>
+<script src="/data/products-service.js"></script>
+
+
+
+  <style>
+    
+    
+/* =========================🌿 Floating WhatsApp Icon ============================== */
+.whatsapp-float {
+  position: fixed !important;     /* <<< SCROLL KE BAAD BHI FIXED */
+  bottom: 20px;
+  right: 20px;
+
+  width: 55px;
+  height: 55px;
+  background-color: #25D366;
+  color: white;
+
+  border-radius: 50%;
+  text-align: center;
+  font-size: 28px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  z-index: 999999 !important;     /* <<< HAR CHEEZ KE UPAR DIKHNE KE LIYE */
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.whatsapp-float:hover {
+  background-color: #1ebe57;
+  transform: scale(1.1);
+}
+
+/* Mobile view */
+@media (max-width: 992px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+
+  /* <!-- CODE FOR PRODUCT SECTION --> */
+
+  :root{
+    --text:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --bg:#ffffff;
+    --chip:#22c55e;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial;
+    color:var(--text);
+    background:var(--bg);
+  }
+
+  .container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:24px 16px;
+  }
+
+  /* 🔹 Toolbar row */
+  .toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .toolbar-left,
+  .toolbar-center,
+  .toolbar-right{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+  }
+
+  .toolbar-center{
+    flex:1;
+    justify-content:center;
+    text-align:center;
+  }
+
+  .toolbar-title{
+    margin:0;
+    font-size:1.4rem;
+    font-weight:800;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    background:linear-gradient(90deg,#f97373,#ef4444,#b91c1c);
+    -webkit-background-clip:text;
+    color:transparent;
+    white-space:nowrap;
+    transition:transform .18s ease,text-shadow .18s ease,filter .18s ease;
+  }
+
+  .toolbar-title:hover{
+    transform:translateY(-2px) scale(1.03);
+    text-shadow:0 0 10px rgba(248,113,113,0.7);
+    filter:brightness(1.05);
+  }
+
+  .muted{
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  .select{
+    appearance:none;
+    border:1px solid var(--line);
+    padding:10px 36px 10px 12px;
+    border-radius:999px;
+    background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>') no-repeat right 10px center;
+    font-size:14px;
+    color:var(--muted);
+  }
+
+  /* 🔍 Search bar row */
+  .toolbar-search-row{
+    margin:12px 0 22px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .search-input{
+    width:100%;
+    max-width:420px;
+    padding:10px 16px;
+    border-radius:999px;
+    border:3px solid #f09999;
+    font-size:14px;
+    outline:none;
+    box-shadow:0 4px 12px rgba(50, 67, 107, 0.08);
+    transition:border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+
+  .search-input:focus{
+    border-color:#ef4444;
+    box-shadow:0 6px 16px rgba(239,68,68,0.18);
+    transform:translateY(-1px);
+  }
+
+  .search-input::placeholder{
+    color:#9ca3af;
+  }
+
+  /* ================= GRID & CARD LAYOUT ================= */
+
+  .grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  @media(min-width:640px){
+    .grid{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+  }
+
+  @media(min-width:900px){
+    .grid{
+      grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+  }
+
+  @media(min-width:1120px){
+    /* 🔹 Desktop: exactly 4 cards per row */
+    .grid{
+      grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+  }
+
+  .card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:#daf2f0;
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    cursor:pointer;
+    /* 🔹 Details center aligned */
+    align-items:center;
+    text-align:center;
+  }
+
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 28px rgba(15,23,42,0.12);
+    border-color:rgba(248,113,113,0.8);
+  }
+
+  /* 🔹 Image wrapper – small, responsive, card-style */
+  .imgwrap{
+    position:relative;
+    width:100%;
+    height:170px;            /* fixed but small height so card compact rahe */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#daf2f0;
+    border-radius:10px;
+    overflow:hidden;
+  }
+
+  .imgwrap img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:cover;
+    cursor:pointer;
+    transition:transform .25s ease;
+  }
+
+  .card:hover .imgwrap img{
+    transform:scale(1.06);
+  }
+
+  .badge{
+    position:absolute;
+    left:8px;
+    top:8px;
+    background:var(--chip);
+    color:#fff;
+    font-size:12px;
+    padding:4px 8px;
+    border-radius:6px;
+  }
+
+  .category{
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  .title{
+    font-size:15px;
+    font-weight:700;
+    line-height:1.35;
+  }
+
+  .title a{
+    color:inherit;
+    text-decoration:none;
+  }
+
+  .title a:hover{
+    text-decoration:underline;
+  }
+
+  .stars{
+    font-size:12px;
+    color:#fbbf24;
+  }
+
+  .price{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    font-size:14px;
+    justify-content:center;
+  }
+
+  .price .old{
+    color:var(--muted);
+    text-decoration:line-through;
+  }
+
+  .price .new{
+    color:#ef4444;
+    font-weight:800;
+  }
+
+  /* ============ Detail page (structure only, SPA nahi) ============ */
+
+  .detail{
+    max-width:1000px;
+    margin:0 auto;
+  }
+
+  .hero{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+
+  @media(min-width:900px){
+    .hero{
+      grid-template-columns:1fr 1fr;
+    }
+  }
+
+  .bigimg{
+    aspect-ratio:1/1;
+    background:#f8fafc;
+    border:1px solid var(--line);
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .bigimg img{
+    width:92%;
+    height:92%;
+    object-fit:contain;
+  }
+
+  .btn{
+    border:1px solid var(--line);
+    background:#fff;
+    padding:10px 14px;
+    border-radius:10px;
+    cursor:pointer;
+  }
+
+  .spacer{
+    height:14px;
+  }
+
+  /* 📱 Toolbar responsive tweaks */
+  @media(max-width:768px){
+    .toolbar{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+
+    .toolbar-center{
+      justify-content:flex-start;
+    }
+
+    .toolbar-title{
+      font-size:1.2rem;
+    }
+
+    .imgwrap{
+      height:150px;
+    }
+
+    .imgwrap img{
+      max-height:130px;
+    }
+  }
+
+
+/* ===================== BUY NOW BUTTON ===================== */
+.buy-btn {
+  margin-top: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  background: #e63946;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(249, 115, 22, 0.35);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.buy-btn:hover {
+  background: #c42734;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(249, 115, 22, 0.5);
+}
+
+.buy-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(249, 115, 22, 0.4);
+}
+
+/* ===================== ENQUIRY MODAL ===================== */
+.enquiry-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.60);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 100000;
+}
+
+.enquiry-modal.open {
+  display: flex;
+}
+
+.enquiry-modal-content {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 20px 18px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.enquiry-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.enquiry-modal-close:hover {
+  color: #ef4444;
+}
+
+.enquiry-modal-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.enquiry-modal-subtitle {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.enquiry-modal-subtitle span {
+  font-weight: 600;
+  color: #ef4444;
+}
+
+.enquiry-field {
+  margin-bottom: 12px;
+}
+
+.enquiry-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #111827;
+}
+
+.enquiry-field label span {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.enquiry-input,
+.enquiry-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.enquiry-input:focus,
+.enquiry-textarea:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.25);
+}
+
+.enquiry-textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.enquiry-purpose-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.enquiry-purpose-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.enquiry-purpose-group input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.enquiry-row-two {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .enquiry-row-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.enquiry-success {
+  display: none;
+  margin: 6px 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 13px;
+  border: 1px solid #bbf7d0;
+}
+
+.enquiry-submit-btn {
+      width: 100%;
+      padding: 9px 0;
+      border-radius: 999px;
+      border: none;
+      background: #e63946;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .enquiry-submit-btn:hover {
+      background: #c42734;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+      transform: translateY(-1px);
+    }
+    .enquiry-submit-btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+</style>
+
+<body>
+  
+
+<div id="siteHeader"></div>
+
+
+
+
+<!-- CODE FOR PRODUCT SECTION -->
+<div class="container">
+  <!-- LIST PAGE -->
+  <div id="listView">
+  <!-- 🔹 Top toolbar row: showing text + center heading + sort dropdown -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="muted" id="showing">Showing all  results</div>
+    </div>
+
+    <div class="toolbar-center">
+      <h1 class="toolbar-title">K C Products</h1>
+    </div>
+
+    <div class="toolbar-right">
+      <select id="sort" class="select">
+        <option value="default">Default sorting</option>
+        <option value="popularity">Sort by popularity</option>
+        <option value="rating">Sort by average rating</option>
+        <option value="latest">Sort by latest</option>
+        <option value="priceAsc">Sort by price: low to high</option>
+        <option value="priceDesc">Sort by price: high to low</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 🔹 Search bar row (universal search) -->
+  <div class="toolbar-search-row">
+    <input
+      type="text"
+      id="searchInput"
+      class="search-input"
+      placeholder="Search products by name or category..."
+      aria-label="Search products"
+    />
+  </div>
+
+  <!-- Products grid -->
+  <div id="grid" class="grid"></div>
+</div>
+
+
+  <!-- DETAIL VIEW (ab use nahi kar rahe, sirf structure ke liye) -->
+  <div id="detailView" style="display:none">
+    <button id="backBtn" class="btn">← Back to products</button>
+    <div class="spacer"></div>
+    <div id="detail" class="detail"></div>
+  </div>
+</div>
+
+
+<!-- ✅ ENQUIRY POPUP MODAL -->
+<div class="enquiry-modal" id="enquiryModal">
+  <div class="enquiry-modal-content">
+    <button type="button" class="enquiry-modal-close" id="enquiryModalClose">&times;</button>
+
+    <h2 class="enquiry-modal-title">Product Enquiry</h2>
+    <p class="enquiry-modal-subtitle">
+      Fill the form below for:
+      <span id="enquiryProductTitle">Selected Product</span>
+    </p>
+
+    <form id="enquiryForm">
+      <!-- hidden product name -->
+      <input type="hidden" id="enquiryProductName" name="productName" />
+
+      <div class="enquiry-field">
+        <label for="enqName">Name<span>*</span></label>
+        <input type="text" id="enqName" name="name" class="enquiry-input" required />
+      </div>
+
+      <div class="enquiry-field">
+        <label for="enqPhone">Phone No.<span>*</span></label>
+        <input type="tel" id="enqPhone" name="phone" class="enquiry-input" required />
+      </div>
+
+      <div class="enquiry-field">
+        <label for="enqEmail">Email<span>*</span></label>
+        <input type="email" id="enqEmail" name="email" class="enquiry-input" required />
+      </div>
+
+      <div class="enquiry-field">
+        <label>Use purpose<span>*</span></label>
+        <div class="enquiry-purpose-group">
+          <label>
+            <input type="checkbox" name="purpose" value="Personal use" />
+            Personal use
+          </label>
+          <label>
+            <input type="checkbox" name="purpose" value="Business use" />
+            Business use
+          </label>
+        </div>
+      </div>
+
+      <div class="enquiry-field">
+        <label for="enqComment">Comment</label>
+        <textarea id="enqComment" name="comment" class="enquiry-textarea" placeholder="Write your query..."></textarea>
+      </div>
+
+      <div class="enquiry-field">
+        <label for="enqLocality">Locality<span>*</span></label>
+        <input type="text" id="enqLocality" name="locality" class="enquiry-input" required />
+      </div>
+
+      <div class="enquiry-row-two">
+        <div class="enquiry-field">
+          <label for="enqArea">Area<span>*</span></label>
+          <input type="text" id="enqArea" name="area" class="enquiry-input" required />
+        </div>
+        <div class="enquiry-field">
+          <label for="enqPincode">Pin Code<span>*</span></label>
+          <input type="text" id="enqPincode" name="pincode" class="enquiry-input" required />
+        </div>
+      </div>
+
+      <div class="enquiry-row-two">
+        <div class="enquiry-field">
+          <label for="enqDistrict">District<span>*</span></label>
+          <input type="text" id="enqDistrict" name="district" class="enquiry-input" required />
+        </div>
+        <div class="enquiry-field">
+          <label for="enqState">State<span>*</span></label>
+          <input type="text" id="enqState" name="state" class="enquiry-input" required />
+        </div>
+      </div>
+
+      <div class="enquiry-success" id="enquirySuccess">
+        Your enquiry is successfully submitted.
+      </div>
+
+      <button type="submit" class="enquiry-submit-btn">Submit</button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+<div id="siteFooter"></div>
+
+<!-- MENU / ANIMATION -->
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const sideMenu = document.getElementById('sideMenu');
+  const closeBtn = document.getElementById('closeBtn');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.add('active');
+  });
+  closeBtn.addEventListener('click', () => {
+    sideMenu.classList.remove('active');
+  });
+
+  window.addEventListener("load", () => {
+    const elements = document.querySelectorAll(
+      ".menu-section nav, .menu-section .logo img, .menu-section .menu-center ul li, .menu-section .phone"
+    );
+    elements.forEach(el => {
+      el.style.animationPlayState = "running";
+    });
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuLinks = document.querySelectorAll('.menu-center ul li a, .side-menu ul li a');
+    menuLinks.forEach(link => {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = link.getAttribute("href");
+        if (!target) return;
+        const currentPage = window.location.pathname.split("/").pop();
+        const targetPage = target.split("/").pop();
+        if (currentPage === targetPage) {
+          window.location.reload();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          window.location.href = target;
+        }
+      });
+    });
+  });
+</script>
+
+<!-- LOCATION -->
+<script>
+  function loadUserMap() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          const lat = pos.coords.latitude, lon = pos.coords.longitude;
+          document.getElementById("userLocationMap").src =
+            `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+        },
+        function () {
+          document.getElementById("userLocationMap").src =
+            "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+        }
+      );
+    } else {
+      document.getElementById("userLocationMap").src =
+        "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+    }
+  }
+  loadUserMap();
+</script>
+
+<!-- 🔹 EmailJS CDN + INIT -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function () {
+    emailjs.init({
+      publicKey: "iGSHsgTYbTWNLalqA", // tumhara public key
+    });
+  })();
+</script>
+
+
+
+<!-- JS CODE FOR PRODUCT SECTION -->
+<script>
+/* 🔹 Products list */
+const products = ProductService.byCategory("Digestive");
+
+/* ---------- DOM refs ---------- */
+const grid      = document.getElementById('grid');
+const showing   = document.getElementById('showing');
+const sortSel   = document.getElementById('sort');
+const searchInp = document.getElementById('searchInput');
+
+const enquiryModal       = document.getElementById('enquiryModal');
+const enquiryModalClose  = document.getElementById('enquiryModalClose');
+const enquiryForm        = document.getElementById('enquiryForm');
+const enquiryProductName = document.getElementById('enquiryProductName');
+const enquiryProductTitle= document.getElementById('enquiryProductTitle');
+const enquirySuccess     = document.getElementById('enquirySuccess');
+
+let current = [];
+let searchTerm = "";
+
+/* ---------- Card markup (BUY NOW button) ---------- */
+function card(p){
+  return `
+    <div class="card">
+      <div class="imgwrap">
+        <img id="img-${p.id}" src="${p.img}" alt="${p.title}" loading="lazy" />
+      </div>
+      <div class="category">${p.category || ''}</div>
+      <div class="title">
+        <a href="${p.detailUrl}">${p.title}</a>
+      </div>
+      <button class="buy-btn" data-id="${p.id}">Buy Now</button>
+    </div>
+  `;
+}
+
+/* ---------- Enquiry modal open/close ---------- */
+function openEnquiryModal(p) {
+  if (!enquiryModal) return;
+  if (enquiryProductName) enquiryProductName.value = p.title || '';
+  if (enquiryProductTitle) enquiryProductTitle.textContent = p.title || 'Selected Product';
+  if (enquirySuccess) enquirySuccess.style.display = 'none';
+  enquiryModal.classList.add('open');
+}
+
+function closeEnquiryModal() {
+  if (!enquiryModal) return;
+  enquiryModal.classList.remove('open');
+  if (enquiryForm) enquiryForm.reset();
+  if (enquirySuccess) enquirySuccess.style.display = 'none';
+}
+
+/* ---------- Apply search + sort ---------- */
+function applySortAndFilter() {
+  let temp = [...products];
+
+  if (searchTerm.trim() !== "") {
+    const q = searchTerm.toLowerCase();
+    temp = temp.filter(p =>
+      (p.title && p.title.toLowerCase().includes(q)) ||
+      (p.category && p.category.toLowerCase().includes(q))
+    );
+  }
+
+  const v = sortSel.value;
+  if(v === 'popularity') {
+    temp.sort((a,b)=> (b.popularity||0)-(a.popularity||0));
+  } else if(v === 'rating') {
+    temp.sort((a,b)=> (b.rating||0)-(a.rating||0));
+  } else if(v === 'latest') {
+    temp.sort((a,b)=> (b.createdAt||0)-(a.createdAt||0));
+  } else if(v === 'priceAsc') {
+    temp.sort((a,b)=> (a.price??0)-(b.price??0));
+  } else if(v === 'priceDesc') {
+    temp.sort((a,b)=> (b.price??0)-(a.price??0));
+  }
+
+  current = temp;
+  renderList();
+}
+
+/* ---------- Render list ---------- */
+function renderList(){
+  const total = products.length;
+  const count = current.length;
+  showing.textContent = `Showing 1–${count} of ${total} results`;
+  grid.innerHTML = current.map(card).join('');
+
+  current.forEach(p=>{
+    const imgEl   = document.getElementById(`img-${p.id}`);
+    const titleEl = document.getElementById(`title-${p.id}`);
+    const buyBtn  = document.querySelector(`.buy-btn[data-id="${p.id}"]`);
+
+    if(imgEl){
+      imgEl.addEventListener('click', ()=>openDetail(p.id));
+    }
+    if(titleEl){
+      titleEl.addEventListener('click', e=>{
+        e.preventDefault();
+        openDetail(p.id);
+      });
+    }
+    if(buyBtn){
+      buyBtn.addEventListener('click', e=>{
+        e.preventDefault();
+        e.stopPropagation();
+        openEnquiryModal(p);
+      });
+    }
+  });
+}
+
+/* ---------- Open detail page ---------- */
+function openDetail(id){
+  const p = products.find(x => x.id === id);
+  if(!p || !p.detailPage) return;
+  window.location.href = p.detailPage;
+}
+
+/* ---------- Events ---------- */
+if (sortSel) {
+  sortSel.addEventListener('change', ()=>{ applySortAndFilter(); });
+}
+if (searchInp) {
+  searchInp.addEventListener('input', (e)=>{
+    searchTerm = e.target.value;
+    applySortAndFilter();
+  });
+}
+
+/* ========== EMAILJS ENQUIRY FORM SUBMIT ========== */
+if (enquiryForm) {
+  enquiryForm.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name     = document.getElementById('enqName').value.trim();
+    const phone    = document.getElementById('enqPhone').value.trim();
+    const email    = document.getElementById('enqEmail').value.trim();
+    const product  = enquiryProductName ? enquiryProductName.value.trim() : '';
+    const comment  = document.getElementById('enqComment').value.trim();
+    const locality = document.getElementById('enqLocality').value.trim();
+    const area     = document.getElementById('enqArea').value.trim();
+    const pincode  = document.getElementById('enqPincode').value.trim();
+    const district = document.getElementById('enqDistrict').value.trim();
+    const state    = document.getElementById('enqState').value.trim();
+
+    const purposes = Array.from(
+      document.querySelectorAll('input[name="purpose"]:checked')
+    ).map(i => i.value);
+
+    if (!name || !phone || !email || !locality || !area || !pincode || !district || !state) {
+      alert("Please fill all required fields.");
+      return;
+    }
+
+    if (purposes.length === 0) {
+      alert("Please select at least one use purpose (Personal / Business).");
+      return;
+    }
+
+    const templateParams = {
+      product_name: product || "General product enquiry",
+      user_name: name,
+      user_phone: phone,
+      user_email: email,
+      purposes: purposes.join(", "),
+      comment: comment,
+      locality: locality,
+      area: area,
+      pincode: pincode,
+      district: district,
+      state: state,
+      page_url: window.location.href,
+      // 👇 YAHAN OWNER KI EMAIL DYNAMIC PASS KARO
+      to_email: "nanda.in17022000@gmail.com"
+
+    };
+
+    const EMAILJS_SERVICE_ID = "service_uymbexz";
+    const EMAILJS_TEMPLATE_ID = "template_vixskaq";
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+      .then(function(response) {
+        if (enquirySuccess) {
+          enquirySuccess.style.display = 'block';
+        }
+        enquiryForm.reset();
+
+        setTimeout(() => {
+          closeEnquiryModal();
+        }, 2000);
+      })
+      .catch(function(error) {
+        console.error("EMAIL ERROR", error);
+        alert("Something went wrong while sending your enquiry. Please try again.");
+      });
+  });
+}
+
+/* ---------- Modal close handlers ---------- */
+if (enquiryModalClose) {
+  enquiryModalClose.addEventListener('click', closeEnquiryModal);
+}
+
+if (enquiryModal) {
+  enquiryModal.addEventListener('click', (e)=>{
+    if (e.target === enquiryModal) {
+      closeEnquiryModal();
+    }
+  });
+}
+
+/* ---------- Init ---------- */
+applySortAndFilter();
+</script>
+
+
+
+
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919837340405" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<script src="includes.js"></script>
+
+</body>
+</html>

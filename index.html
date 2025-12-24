@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> K C Products</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <link rel="stylesheet" href="enquiry-form.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for phone icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  
+
+</head>
+<body>
+
+<div id="siteHeader"></div>
+
+
+
+<!-- =========== 🌿 UPDATED ADVANCED BANNER SECTION ========= -->
+<section class="banner-section">
+  <div class="banner-slide active" style="background-image: url('/images/ban-1.png');"></div>
+  <div class="banner-slide" style="background-image: url('/images/ban-2.jpeg');"></div>
+   <div class="banner-slide" style="background-image: url('/images/ban-3.jpeg');"></div>
+
+  <div class="arrow left" id="prev"><i class="fa-solid fa-chevron-left"></i></div>
+  <div class="arrow right" id="next"><i class="fa-solid fa-chevron-right"></i></div>
+
+
+  <div class="banner-dots">
+    <span class="dot active" data-slide="0"></span>
+    <span class="dot" data-slide="1"></span>
+  </div>
+</section>
+
+
+
+<!-- - ========= SHOP BY CATEGORY (INFINITE CIRCULAR SLIDER) ========= -->
+<!-- ========= SHOP BY CATEGORY (7 CATEGORIES VERSION) ========= -->
+<section class="category-section">
+  <div class="category-header">
+    <h2>Shop by Category</h2>
+    <div class="category-arrows">
+      <button class="arrow-btn" id="leftBtn7">←</button>
+      <button class="arrow-btn" id="rightBtn7">→</button>
+    </div>
+  </div>
+
+  <div class="category-container">
+    <div class="category-track" id="categoryTrack7">
+      <!-- 1️⃣ Digestive Care -->
+      <div class="category-item" data-link="digestive_category.html">
+        <img src="/images/digestive_logo.png" alt="Digestive Care" />
+        <p><a href="/digestive_category.html" target="_self">Digestive Care</a></p>
+      </div>
+
+      <!-- 2️⃣ Pain Relief & Joint Care -->
+      <div class="category-item" data-link="oil_category.html">
+        <img src="/images/jointcare_logo.png" alt="Pain Relief & Joint Care" />
+        <p><a href="/oil_category.html" target="_self">Joint Care Oil</a></p>
+      </div>
+
+      <!-- 3️⃣ Oral Care -->
+      <div class="category-item" data-link="dental_category.html">
+        <img src="/images/dentalcare_logo.png" alt="Oral Care" />
+        <p><a href="/dental_category.html" target="_self">Dental Care</a></p>
+      </div>
+
+      <!-- 4️⃣ Hair Cleansing Powders -->
+      <div class="category-item" data-link="haircare_category.html">
+        <img src="/images/haircare_logo.png" alt="Hair Cleansing Powders" />
+        <p><a href="/haircare_category.html" target="_self">Hair Care</a></p>
+      </div>
+
+      <!-- 5️⃣ Pain Relief Ointment -->
+      <div class="category-item" data-link="balm_category.html">
+        <img src="/images/painrelief_logo.png" alt="Pain Relief Ointment" />
+        <p><a href="/balm_category.html" target="_self">Pain Relief Ointment</a></p>
+      </div>
+
+      <!-- 6️⃣ Skin Care Powders -->
+      <div class="category-item" data-link="skincare_category.html">
+        <img src="/images/skincare_logo.png" alt="Skin Care Powders" />
+        <p><a href="/skincare_category.html" target="_self">Skin Care</a></p>
+      </div>
+
+      <!-- 7️⃣ General Herbal Wellness -->
+      <div class="category-item" data-link="churan_category.html">
+        <img src="/images/churan_logo.png" alt="General Herbal Wellness" />
+        <p><a href="/churan_category.html" target="_self">Churan</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ==============🌿 FULL WIDTH RESPONSIVE SINGLE BANNER SECTION ====================
+<section class="fullwidth-banner">
+  <img src="images/om-banner.jpg" alt="Herbal Offer Banner">
+</section> -->
+<!-- ======================== REMOVE SINGLE BANNER ======================= -->
+
+
+
+
+ <!-- ============= ✅ COMBO PACK / BEST SELLERS SECTION ==================== -->
+  <section class="best-sellers">
+    <h2>Combo Pack / Best Sellers</h2>
+
+    <div class="grid-wrap">
+      <!-- PRODUCT CARDS -->
+      <div class="product-card">
+        <a href="/digestive_care/anar_dana.html" class="thumb-link">
+          <div class="thumb">
+            <img src="/images/anardana1.png" alt="Anardana Churan">
+          </div>
+        </a>
+        <div class="product-info">
+          <p class="category">Digestive</p>
+          <h4>
+            <a href="/digestive_care/anar_dana.html" class="title-link">Anardana</a>
+          </h4>
+          <!-- 🔹 Price removed, Buy Now added -->
+          <button class="buy-btn" data-product="Anardana">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <a href="/digestive_care/heeng_vati.html" class="thumb-link">
+          <div class="thumb">
+            <img src="/images/heeng1.png" alt="Heeng Vati">
+          </div>
+        </a>
+        <div class="product-info">
+          <p class="category">Digestive</p>
+          <h4>
+            <a href="/digestive_care/heeng_vati.html" class="title-link">Heeng Vati</a>
+          </h4>
+          <button class="buy-btn" data-product="Heeng Vati">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <a href="/churan/gas_paas.html" class="thumb-link">
+          <div class="thumb">
+            <img src="/images/gaspaas2.png" alt="Gas Paas">
+          </div>
+        </a>
+        <div class="product-info">
+          <p class="category">Churan</p>
+          <h4>
+            <a href="/churan/gas_paas.html" class="title-link">Gas Paas</a>
+          </h4>
+          <button class="buy-btn" data-product="Gas Paas">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <a href="/pain_relief/master_balm.html" class="thumb-link">
+          <div class="thumb">
+            <img src="/images/master1.png" alt="Master Balm">
+          </div>
+        </a>
+        <div class="product-info">
+          <p class="category">Pain Relief</p>
+          <h4>
+            <a href="/pain_relief/master_balm.html" class="title-link">Master Balm</a>
+          </h4>
+          <button class="buy-btn" data-product="Master Balm">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <a href="/joint_care/mahavato_oil.html" class="thumb-link">
+          <div class="thumb">
+            <img src="/images/mahavato1.png" alt="Dr. Mahavato Oil">
+          </div>
+        </a>
+        <div class="product-info">
+          <p class="category">Joint Care</p>
+          <h4>
+            <a href="/joint_care/mahavato_oil.html" class="title-link">Dr. Mahavato Oil</a>
+          </h4>
+          <button class="buy-btn" data-product="Dr. Mahavato Oil">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <a href="/hair_care/amla_powder.html" class="thumb-link">
+          <div class="thumb">
+            <img src="/images/amla1.png" alt="Amla Powder">
+          </div>
+        </a>
+        <div class="product-info">
+          <p class="category">Hair Care</p>
+          <h4>
+            <a href="/hair_care/amla_powder.html" class="title-link">Amla Powder</a>
+          </h4>
+          <button class="buy-btn" data-product="Amla Powder">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- ✅ RIGHT SLIDER COLUMN -->
+      <div class="right-slider" id="rightSlider">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slide"><img src="/images/anardana1.png" alt="Right Slide 1"></div>
+          <div class="slide"><img src="/images/gaspaas1.png" alt="Right Slide 2"></div>
+          <div class="slide"><img src="/images/mahavato1.png" alt="Right Slide 3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ✅ ENQUIRY POPUP MODAL (only for combo section) -->
+<!-- ✅ Universal Enquiry Form Placeholder (Combo) -->
+<div id="enquiry-slot-combo"></div>
+
+
+
+
+
+<!-- =============== CODE FOR ABOUT SLIDE SECTION ===================  -->
+  <section class="about-section">
+  <div class="about-container">
+    <div class="about-content">
+      <!-- Left Side Image -->
+      <div class="about-image">
+        <img src="/images/god_image.jpg" alt="K C Products" />
+      </div>
+
+      <!-- Right Side Text -->
+      <div class="about-text">
+        <h2>About KC Products</h2>
+        <p>
+          KC Products is committed to bringing <b>pure, natural, and effective wellness solutions </b>to every home. Our journey began with a simple belief — <i>good health should be easy, safe, and rooted in nature.</i> With this vision, KC Products continues to create trusted Ayurvedic and herbal formulations that support digestion, immunity, and everyday wellness.
+        </p>
+        <p>
+          Every KC product is crafted with <b>carefully selected ingredients</b>, traditional herbal wisdom, and modern quality standards. From digestive aids to daily wellness essentials, our focus remains the same — <b>purity, quality, and real results</b>.
+        </p>
+        <p>The inspiration behind our brand comes from the idea of <b>natural purity</b>. Just like nature keeps everything balanced and clean, KC Products stands for <b> honesty, authenticity, and wellness you can trust</b>.</p>
+        <p> Our promise is simple:
+            <strong>Pure ingredients. Honest formulations. Real benefits.</strong>
+        </p>
+
+       <a href="/aboutus.html" class="read-more-btn">Read More &gt;&gt;</a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ============ NEW TOP SELLING PRODUCTS SLIDER (ISOLATED) ============ -->
+<!-- ============ NEW TOP SELLING PRODUCTS SLIDER (ISOLATED) ============ -->
+<section class="ts-section">
+  <div class="ts-container">
+    <h2 class="ts-title"><span>Top Selling Products</span></h2>
+
+    <div class="ts-slider">
+      <div class="ts-track" id="tsTrack">
+
+        <!-- Product 1 -->
+        <div class="ts-card">
+          <a href="/digestive_care/shoodhi_harr.html" class="ts-clickable">
+            <div class="ts-img-wrap">
+              <img src="/images/shoodhi1.png" alt="Shoodhi Harr" class="ts-img" />
+            </div>
+          </a>
+          <div class="ts-info">
+            <p class="ts-cat">Digestive</p>
+            <a href="/digestive_care/shoodhi_harr.html" class="ts-clickable">
+              <h3 class="ts-name">Shoodhi Harr</h3>
+            </a>
+            <!-- 🔹 Buy Now button (no price) -->
+            <button
+              type="button"
+              class="buy-btn ts-buy-btn"
+              data-product="Shoodhi Harr"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="ts-card">
+          <a href="/churan/gas_paas.html" class="ts-clickable">
+            <div class="ts-img-wrap">
+              <img src="/images/gaspaas1.png" alt="Gas Paas Churan" class="ts-img" />
+            </div>
+          </a>
+          <div class="ts-info">
+            <p class="ts-cat">Churan</p>
+            <a href="/churan/gas_paas.html" class="ts-clickable">
+              <h3 class="ts-name">Gas Paas Churan</h3>
+            </a>
+            <button
+              type="button"
+              class="buy-btn ts-buy-btn"
+              data-product="Gas Paas Churan"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="ts-card">
+          <a href="/digestive_care/heeng_vati.html" class="ts-clickable">
+            <div class="ts-img-wrap">
+              <img src="/images/heeng1.png" alt="Heeng Vati" class="ts-img" />
+            </div>
+          </a>
+          <div class="ts-info">
+            <p class="ts-cat">Digestive</p>
+            <a href="/digestive_care/heeng_vati.html" class="ts-clickable">
+              <h3 class="ts-name">Heeng Vati</h3>
+            </a>
+            <button
+              type="button"
+              class="buy-btn ts-buy-btn"
+              data-product="Heeng Vati"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="ts-card">
+          <a href="/digestive_care/anar_dana.html" class="ts-clickable">
+            <div class="ts-img-wrap">
+              <img src="/images/anardana1.png" alt="Anardana Pills" class="ts-img" />
+            </div>
+          </a>
+          <div class="ts-info">
+            <p class="ts-cat">Digestive</p>
+            <a href="/digestive_care/anar_dana.html" class="ts-clickable">
+              <h3 class="ts-name">Anardana Pills</h3>
+            </a>
+            <button
+              type="button"
+              class="buy-btn ts-buy-btn"
+              data-product="Anardana Pills"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="ts-card">
+          <a href="/pain_relief/master_balm.html" class="ts-clickable">
+            <div class="ts-img-wrap">
+              <img src="/images/master1.png" alt="Master Balm" class="ts-img" />
+            </div>
+          </a>
+          <div class="ts-info">
+            <p class="ts-cat">Pain Relief</p>
+            <a href="/pain_relief/master_balm.html" class="ts-clickable">
+              <h3 class="ts-name">Master Balm</h3>
+            </a>
+            <button
+              type="button"
+              class="buy-btn ts-buy-btn"
+              data-product="Master Balm"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ ENQUIRY POPUP MODAL (ONLY FOR TOP SELLING SECTION) -->
+<!-- ✅ Universal Enquiry Form Placeholder (Top Selling) -->
+<div id="enquiry-slot-ts"></div>
+
+
+
+<!-- ================== CODE FOR DEALS OF THE DAY SECTION ====================== -->
+<!-- ============ KC PRODUCTS ON AMAZON SECTION ============ -->
+<section class="amazon-section">
+  <div class="amazon-container">
+
+    <!-- LEFT : TEXT CONTENT -->
+    <div class="amazon-text">
+      <p class="amazon-tag">Available on Amazon</p>
+      <h2 class="amazon-heading">KC Products – Now on Amazon</h2>
+      <p class="amazon-sub">Order your favourite KC products with fast & reliable delivery.</p>
+
+      <p class="amazon-desc">
+        From digestion support to everyday wellness, KC Products are now just a click away on Amazon.
+        Shop securely, track your orders easily, and enjoy trusted quality at your doorstep.
+      </p>
+
+      <a href="https://www.amazon.in" target="_blank" class="amazon-btn">
+        <span class="amazon-btn-text">SHOP ON AMAZON</span>
+      </a>
+    </div>
+
+    <!-- RIGHT : BANNER IMAGE -->
+    <div class="amazon-banner">
+      <!-- yaha apni image ka path lagao -->
+      <img src="/images/banner1.png" alt="KC Products on Amazon">
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<!-- =============== CODE FOR TESTIMONIAL SECTION =================-->
+<!-- Testimonial Section -->
+<section class="testimonial-section">
+  <div class="testimonial-container">
+    <h2>Testimonial</h2>
+
+    <div class="testimonial-row">
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>“K.C. Products ne meri daily lifestyle ko kaafi behtar bana diya hai. Inke Ayurvedic products bilkul natural aur safe hain. Maine gas & acidity ke liye unke churan ka use kiya aur kuch hi dino me farak mehsoos hua. Quality bahut hi original hai. Highly recommended!”</p>
+        <img src="testimonial.png" alt="user">
+        <h4>Rahul Sharma, Delhi</h4>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>“Main pichle 2 saal se K.C. Products ka istemaal kar rahi hoon. Sabse acchi baat ye hai ki yeh bilkul Ayurvedic hain aur family ke sab members ke liye safe hain. Inka pain relief oil mere joint pain me bahut help karta hai. Bahut hi trusted brand!”</p>
+        <img src="testimonial.png" alt="user">
+        <h4>Nisha Verma, Jaipur</h4>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>“K.C. Products ki quality aur effectiveness dono hi lajawab hai. Tulsi Balam aur Pain Killer ne mere cold & headache me turant relief diya. Itne affordable price me itni achhi quality milna mushkil hota hai.”
+        </p>
+        <img src="testimonial.png" alt="user">
+        <h4>Sandeep Mishra, Lucknow</h4>
+      </div>
+
+      <!-- Testimonial 4 -->
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>“Main herbal products hi prefer karta hoon aur K.C. Products ne mujhe kabhi disappoint nahi kiya. Packaging, taste, result — sab top level ka. Specially Gas Baharkar Churan ne meri indigestion problem ko solve kar diya. Excellent and genuine brand!”</p>
+        <img src="testimonial.png" alt="user">
+        <h4>Priya Yadav, Mumbai</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!--  =================== CODE FOR FOOTER SECTION =================== -->
+<div id="siteFooter"></div>
+
+
+
+
+
+<!-- =====================✅ JS Toggle Script ======================= -->
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const sideMenu  = document.getElementById('sideMenu');
+  const closeBtn  = document.getElementById('closeBtn');
+
+  // ✅ Hamburger click -> open/close toggle
+  hamburger.addEventListener('click', () => {
+    const isOpen = sideMenu.classList.contains('active');
+    if (isOpen) {
+      sideMenu.classList.remove('active');
+      hamburger.classList.remove('open');
+    } else {
+      sideMenu.classList.add('active');
+      hamburger.classList.add('open');
+    }
+  });
+
+  // ✅ Cross button se close
+  closeBtn.addEventListener('click', () => {
+    sideMenu.classList.remove('active');
+    hamburger.classList.remove('open');
+  });
+
+  // ✅ Page load par menu animation
+  window.addEventListener("load", () => {
+    const elements = document.querySelectorAll(
+      ".menu-section nav, .menu-section .logo img, .menu-section .menu-center ul li, .menu-section .phone"
+    );
+    elements.forEach(el => {
+      el.style.animationPlayState = "running";
+    });
+  });
+
+  // ✅ Mobile + Desktop: menu links click behaviour
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuLinks = document.querySelectorAll(
+      ".menu-center ul li a, .side-menu ul li a"
+    );
+
+    menuLinks.forEach(link => {
+      link.addEventListener("click", function (event) {
+        const href = link.getAttribute("href");
+        if (!href || href === "#") return;
+
+        event.preventDefault();
+
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
+        const targetPage  = href.split("/").pop();
+
+        // 👇 Side-menu ko har click pe band kar denge
+        sideMenu.classList.remove("active");
+        hamburger.classList.remove("open");
+
+        if (currentPage === targetPage) {
+          // same page -> refresh + scroll top
+          window.location.reload();
+          window.scrollTo({ top: 0, behavior: "instant" });
+        } else {
+          // different page -> navigate
+          window.location.href = href;
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+<!-- =============== CODE FOR BANNER SECTION ================= -->
+<script>
+const slides = document.querySelectorAll('.banner-slide');
+const dots = document.querySelectorAll('.dot');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+
+let index = 0;
+let interval;
+let lastImage = null;
+
+// 🔹 Image list (add more if needed)
+const images = [
+  "/images/ban-1.png",
+  "/images/ban-2.jpeg",
+  "/images/ban-3.jpeg"
+  
+];
+
+// 🔹 Animations list
+const animations = [
+  "rotateYIn", "rotateXIn", "flipIn", "zoomIn",
+  "slideIn", "spinIn", "skewIn", "rotateZoom", "fadeBlur3D", "kenburns"
+];
+
+// ✅ Get random image (never same consecutively)
+function getRandomImage() {
+  let newImg;
+  do {
+    newImg = images[Math.floor(Math.random() * images.length)];
+  } while (newImg === lastImage && images.length > 1);
+  lastImage = newImg;
+  return newImg;
+}
+
+// ✅ Get random animation
+function getRandomAnimation() {
+  return animations[Math.floor(Math.random() * animations.length)];
+}
+
+// ✅ Show new slide instantly with animation + fade
+function showSlide(i, manual = false) {
+  const currentSlide = slides[i];
+  const newImage = getRandomImage();
+  const anim = getRandomAnimation();
+
+  const img = new Image();
+  img.src = newImage;
+
+  img.onload = () => {
+    slides.forEach((s, idx) => {
+      s.classList.remove('active');
+      s.style.opacity = "0";
+      s.style.animation = "none";
+      if (idx === i) {
+        s.style.backgroundImage = `url('${newImage}')`;
+        s.classList.add('active');
+        requestAnimationFrame(() => {
+          s.style.animation = `${anim} 1s ease-in-out forwards`;
+          s.style.opacity = "1";
+        });
+      }
+    });
+
+    dots.forEach(dot => dot.classList.remove('active'));
+    dots[i].classList.add('active');
+  };
+}
+
+// ✅ Next / Prev Slide
+function nextSlide() {
+  index = (index + 1) % slides.length;
+  showSlide(index);
+}
+
+function prevSlide() {
+  index = (index - 1 + slides.length) % slides.length;
+  showSlide(index);
+}
+
+// ✅ Dot Clicks (Now both left/right work perfectly)
+dots.forEach((dot, idx) => {
+  dot.addEventListener('click', () => {
+    index = idx;
+    showSlide(index, true);
+    resetAutoSlide();
+  });
+});
+
+// ✅ Arrows with instant response
+prevBtn.innerHTML = "←";
+nextBtn.innerHTML = "→";
+
+[prevBtn, nextBtn].forEach(btn => {
+  btn.style.fontSize = "30px";
+  btn.style.cursor = "pointer";
+});
+
+prevBtn.addEventListener('click', () => {
+  prevSlide();
+  resetAutoSlide();
+});
+
+nextBtn.addEventListener('click', () => {
+  nextSlide();
+  resetAutoSlide();
+});
+
+// ✅ Auto Slide
+function autoSlide() {
+  interval = setInterval(() => {
+    nextSlide();
+  }, 4000);
+}
+
+function resetAutoSlide() {
+  clearInterval(interval);
+  autoSlide();
+}
+
+autoSlide();
+</script>
+
+
+<!--=========== CODE FOR SHOP BY CATEGORY ========================== -->
+<script>
+(function(){
+  const track = document.getElementById('categoryTrack7');
+  const leftBtn = document.getElementById('leftBtn7');
+  const rightBtn = document.getElementById('rightBtn7');
+  const container = document.querySelector('.category-container');
+
+  const items = Array.from(track.querySelectorAll('.category-item'));
+  const total = items.length;
+
+  // Clone both sides for infinite loop
+  const clonesBefore = items.map(i => i.cloneNode(true));
+  const clonesAfter = items.map(i => i.cloneNode(true));
+
+  clonesBefore.forEach(clone => track.insertBefore(clone, track.firstChild));
+  clonesAfter.forEach(clone => track.appendChild(clone));
+
+  let currentIndex = total; // start at original middle
+  let itemWidth = 0;
+
+  function computeWidth() {
+    const style = getComputedStyle(track);
+    const gap = parseInt(style.gap) || 0;
+    const firstItem = track.querySelector('.category-item');
+    if (!firstItem) return;
+    const rect = firstItem.getBoundingClientRect();
+    // item width + gap (for smooth slide)
+    itemWidth = rect.width + gap;
+  }
+
+  computeWidth();
+
+  function setPosition(noTransition = false) {
+    if (noTransition) track.style.transition = 'none';
+    track.style.transform = `translateX(${-currentIndex * itemWidth}px)`;
+    if (noTransition) {
+      void track.offsetWidth; // force reflow
+      track.style.transition = '';
+    }
+  }
+
+  setPosition(true);
+
+  window.addEventListener('resize', () => {
+    computeWidth();
+    setPosition(true);
+  });
+
+  let isAnimating = false;
+  function move(direction) {
+    if (isAnimating || !itemWidth) return;
+    isAnimating = true;
+
+    if (direction === 'right') currentIndex++;
+    else currentIndex--;
+
+    track.style.transition = 'transform 0.45s ease';
+    track.style.transform = `translateX(${-currentIndex * itemWidth}px)`;
+  }
+
+  track.addEventListener('transitionend', () => {
+    if (currentIndex >= total * 2) {
+      currentIndex = total;
+      setPosition(true);
+    } else if (currentIndex < total) {
+      currentIndex = total + (currentIndex % total);
+      setPosition(true);
+    }
+    isAnimating = false;
+  });
+
+  rightBtn.addEventListener('click', () => move('right'));
+  leftBtn.addEventListener('click', () => move('left'));
+
+  // Make images clickable
+  track.addEventListener('click', e => {
+    const item = e.target.closest('.category-item');
+    if (!item) return;
+    const link = item.getAttribute('data-link');
+    if (link) window.open(link, '_self');
+  });
+
+  // ✅ Mobile swipe support
+  let startX = 0;
+  let startY = 0;
+  let isTouching = false;
+  const SWIPE_THRESHOLD = 40; // pixels
+
+  container.addEventListener('touchstart', (e) => {
+    if (!e.touches || e.touches.length === 0) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    isTouching = true;
+  }, { passive: true });
+
+  container.addEventListener('touchmove', (e) => {
+    if (!isTouching || !e.touches || e.touches.length === 0) return;
+
+    const currentX = e.touches[0].clientX;
+    const currentY = e.touches[0].clientY;
+    const diffX = currentX - startX;
+    const diffY = currentY - startY;
+
+    // Horizontal swipe > vertical swipe
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > SWIPE_THRESHOLD) {
+      if (diffX < 0) {
+        // swipe left -> next item
+        move('right');
+      } else {
+        // swipe right -> prev item
+        move('left');
+      }
+      isTouching = false;
+    }
+  }, { passive: true });
+
+  container.addEventListener('touchend', () => {
+    isTouching = false;
+  });
+
+})();
+</script>
+
+
+
+<!-- =============== CODE FOR COMBO PACK ==================-->
+<!-- =============== CODE FOR COMBO PACK SLIDER ==================-->
+<script>
+  (function () {
+    const track = document.getElementById("sliderTrack");
+    if (!track) return;
+
+    const originalSlides = Array.from(track.querySelectorAll(".slide"));
+    if (!originalSlides.length) return;
+
+    const clones = originalSlides.map(slide => slide.cloneNode(true));
+    clones.forEach(clone => track.appendChild(clone));
+
+    let slideWidth = 0;
+    let gap = 0;
+    let currentIndex = 0;
+
+    function computeSizes() {
+      const firstSlide = track.querySelector(".slide");
+      if (!firstSlide) return;
+
+      const rect  = firstSlide.getBoundingClientRect();
+      const style = getComputedStyle(track);
+      gap = parseInt(style.columnGap || style.gap || "0", 10) || 0;
+
+      slideWidth = rect.width + gap;
+
+      track.style.transition = "none";
+      track.style.transform  = `translateX(${-currentIndex * slideWidth}px)`;
+      void track.offsetWidth;
+      track.style.transition = "transform 0.5s ease";
+    }
+
+    computeSizes();
+    window.addEventListener("resize", computeSizes);
+
+    function moveNext() {
+      if (!slideWidth) return;
+
+      currentIndex++;
+      track.style.transform = `translateX(${-currentIndex * slideWidth}px)`;
+
+      const totalSlides = track.children.length;
+
+      if (currentIndex >= totalSlides - originalSlides.length) {
+        setTimeout(() => {
+          track.style.transition = "none";
+          currentIndex = 0;
+          track.style.transform = "translateX(0px)";
+          void track.offsetWidth;
+          track.style.transition = "transform 0.5s ease";
+        }, 520);
+      }
+    }
+
+    let timer = setInterval(moveNext, 1800);
+
+    track.addEventListener("mouseenter", () => {
+      if (!timer) return;
+      clearInterval(timer);
+      timer = null;
+    });
+
+    track.addEventListener("mouseleave", () => {
+      if (timer) return;
+      timer = setInterval(moveNext, 1800);
+    });
+  })();
+</script>
+
+
+
+<!-- ✅ ENQUIRY FORM LOGIC FOR COMBO PACK -->
+
+
+
+
+
+<!-- ================== CODE FOR TOP SELLING PRODUCT ================= -->
+<!-- ================== CODE FOR TOP SELLING PRODUCT (SLIDER + ENQUIRY) ================= -->
+<script>
+(function () {
+  const track = document.getElementById("tsTrack");
+  if (!track) return;
+
+  // original cards
+  const originalCards = Array.from(track.children);
+  if (!originalCards.length) return;
+
+  // clone ek extra set for smooth loop
+  const clones = originalCards.map(card => card.cloneNode(true));
+  clones.forEach(c => track.appendChild(c));
+
+  let cardWidth = 0;
+  let gap = 0;
+  let currentIndex = 0;
+
+  function computeSizes() {
+    const firstCard = track.querySelector(".ts-card");
+    if (!firstCard) return;
+
+    const rect = firstCard.getBoundingClientRect();
+    const style = getComputedStyle(track);
+    gap = parseInt(style.columnGap || style.gap || "0", 10) || 0;
+    cardWidth = rect.width + gap;
+
+    // reposition after resize
+    track.style.transition = "none";
+    track.style.transform = `translateX(${-currentIndex * cardWidth}px)`;
+    // force reflow
+    void track.offsetWidth;
+    track.style.transition = "transform 0.5s ease";
+  }
+
+  computeSizes();
+  window.addEventListener("resize", computeSizes);
+
+  function moveNext() {
+    if (!cardWidth) return;
+
+    currentIndex++;
+
+    track.style.transform = `translateX(${-currentIndex * cardWidth}px)`;
+
+    // jab hum clones ke end ke paas pahunchte hain, reset back
+    const totalCards = track.children.length; // original + clones
+    if (currentIndex >= totalCards - originalCards.length) {
+      // transition complete hone ke baad jump back karenge
+      setTimeout(() => {
+        track.style.transition = "none";
+        currentIndex = 0;
+        track.style.transform = `translateX(0px)`;
+        void track.offsetWidth;
+        track.style.transition = "transform 0.5s ease";
+      }, 520); // thoda sa transition se zyada
+    }
+  }
+
+  // auto slide every 3.2s
+  let timer = setInterval(moveNext, 3200);
+
+  function stopAuto() {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = null;
+  }
+
+  function startAuto() {
+    if (timer) return;
+    timer = setInterval(moveNext, 3200);
+  }
+
+  // desktop hover par pause
+  track.addEventListener("mouseenter", stopAuto);
+  track.addEventListener("mouseleave", startAuto);
+})();
+</script>
+
+<!-- code of enquiry form for top selling section -->
+
+
+
+
+<!-- ============ CODE FOR LOCATION SECTION ===================-->
+ <!-- 📍 Script for showing user's live location -->
+<script>
+  // Geolocation function to load live map
+  function loadUserMap() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const mapFrame = document.getElementById("userLocationMap");
+          mapFrame.src = `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+        },
+        function () {
+          // fallback location (Meerut)
+          document.getElementById("userLocationMap").src =
+            "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+        }
+      );
+    } else {
+      // Browser doesn't support Geolocation
+      document.getElementById("userLocationMap").src =
+        "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+    }
+  }
+
+  loadUserMap();
+</script>
+  
+
+
+
+
+<!-- ===============🌿 Floating WhatsApp Button ================== -->
+<a href="https://wa.me/+91-9837340405" 
+   class="whatsapp-float" 
+   target="_blank" 
+   aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<script src="includes.js"></script>
+<script src="enquiry-form.js"></script>
+
+</body>
+</html>

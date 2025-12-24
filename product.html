@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <script src="/data/products-data.js"></script>
+  <script src="/data/products-service.js"></script>
+
+  <style>
+    :root {
+      --green: #15643c;
+      --border: #e5e7eb;
+      --muted: #6b7280;
+      --white: #ffffff;
+    }
+    .page-wrapper { padding: 3rem 0 4rem; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
+
+    .product-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 2.5rem;
+      align-items: flex-start;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 900px) { .product-main { grid-template-columns: 1fr; } }
+
+    .product-gallery-main {
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .product-gallery-main-inner { position: relative; overflow: hidden; }
+    .product-gallery-main img {
+      display: block;
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      background: #fff;
+      transition: transform 0.2s ease, transform-origin 0.2s ease;
+    }
+    .product-gallery-main.zoom-active img { transform: scale(1.6); cursor: zoom-out; }
+
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      z-index: 5;
+    }
+    .gallery-arrow.left { left: 10px; }
+    .gallery-arrow.right { right: 10px; }
+
+    .product-gallery-thumbs {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .thumb {
+      flex: 0 0 auto;
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.7;
+      background: #fff;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .thumb.active { border-color: var(--green); opacity: 1; transform: translateY(-2px); }
+
+    .product-summary h1 { font-size: 2rem; margin-bottom: 0.6rem; }
+    .short-desc { font-size: 1.5rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .benefits-title { font-weight: 600; margin-bottom: 0.25rem; color: var(--green); font-size: 1.2rem; }
+    .benefits-list { list-style: none; margin: 0 0 1.2rem 0; padding: 0; }
+    .summary-desc p { margin: 0.4rem 0; color: #444; line-height: 1.6; font-size: 1.2rem; }
+    .meta-row { margin-top: 1rem; font-size: 0.99rem; color: var(--muted); }
+
+    #priceRow { display: none !important; }
+
+    .buy-btn {
+      margin-top: 0.8rem;
+      padding: 0.55rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      background: #e63946;
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .related-wrap h2 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--green); }
+    .related-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    @media (max-width: 900px) { .related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .related-grid { grid-template-columns: 1fr; } }
+
+    .related-card {
+      background: #daf2f0;
+      border-radius: 0.7rem;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s;
+    }
+    .related-image-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #daf2f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .related-image-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .related-body { padding: 0.7rem 0.8rem 0.8rem; display: flex; flex-direction: column; gap: 0.35rem; align-items: center; }
+    .related-name { font-size: 0.99rem; font-weight: 600; }
+  </style>
+</head>
+
+<body>
+  <div id="siteHeader"></div>
+
+  <div class="page-wrapper">
+    <div class="container">
+
+      <div class="product-main">
+        <div>
+          <div class="product-gallery-main" id="galleryMain">
+            <button class="gallery-arrow left" id="prevImageBtn" aria-label="Previous image">&#10094;</button>
+            <button class="gallery-arrow right" id="nextImageBtn" aria-label="Next image">&#10095;</button>
+            <div class="product-gallery-main-inner">
+              <img id="mainImage" src="" alt="Product image">
+            </div>
+          </div>
+          <div class="product-gallery-thumbs" id="thumbsContainer"></div>
+        </div>
+
+        <div class="product-summary">
+          <h1 id="productTitle">Product Name</h1>
+          <div class="price-row" id="priceRow">₹0.00</div>
+          <p class="short-desc" id="shortDesc">Short description will come here.</p>
+
+          <div>
+            <div class="benefits-title" id="benefitsTitle">Description :</div>
+            <ul class="benefits-list" id="benefitsList"></ul>
+          </div>
+
+          <button type="button" class="buy-btn pdp-buy-btn" id="pdpBuyBtn">Buy Now</button>
+
+          <div class="meta-row" id="metaRow"></div>
+        </div>
+      </div>
+
+      <div class="related-wrap">
+        <h2>Related Products</h2>
+        <div class="related-grid" id="relatedGrid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+
+  <script src="/includes.js"></script>
+
+  <script>
+    function getCurrentSKU() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("sku") || "";
+    }
+
+    let currentProduct = null;
+    let currentImageIndex = 0;
+
+    function updateMainImage() {
+      if (!currentProduct?.images?.length) return;
+      const mainImage = document.getElementById("mainImage");
+      mainImage.src = currentProduct.images[currentImageIndex];
+      mainImage.alt = currentProduct.title || "Product";
+
+      document.querySelectorAll(".thumb").forEach(btn => {
+        const idx = Number(btn.dataset.index);
+        btn.classList.toggle("active", idx === currentImageIndex);
+      });
+    }
+
+    function goToImage(index) {
+      const len = currentProduct?.images?.length || 0;
+      if (!len) return;
+      currentImageIndex = (index + len) % len;
+      updateMainImage();
+    }
+
+    function renderProduct(product) {
+      currentProduct = product;
+      currentProduct.images = (currentProduct.images && currentProduct.images.length)
+        ? currentProduct.images
+        : (currentProduct.img ? [currentProduct.img] : ["/images/shoodhi1.png"]);
+
+      currentImageIndex = 0;
+
+      document.title = (product.title || "Product");
+      document.getElementById("productTitle").textContent = product.title || "";
+      document.getElementById("shortDesc").textContent = product.shortDesc || "";
+
+      const html = product.descriptionHtml || (product.description ? `<p>${product.description}</p>` : "");
+      document.getElementById("benefitsList").innerHTML = `<li><div class="summary-desc">${html}</div></li>`;
+
+      document.getElementById("metaRow").textContent = product.category ? `Category: ${product.category}` : "";
+
+      const thumbsContainer = document.getElementById("thumbsContainer");
+      thumbsContainer.innerHTML = "";
+      currentProduct.images.forEach((src, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thumb" + (idx === 0 ? " active" : "");
+        btn.dataset.index = idx;
+        const img = document.createElement("img");
+        img.src = src;
+        btn.appendChild(img);
+        btn.addEventListener("click", () => goToImage(idx));
+        thumbsContainer.appendChild(btn);
+      });
+
+      updateMainImage();
+      renderRelated(product);
+    }
+
+    function renderRelated(product) {
+      const grid = document.getElementById("relatedGrid");
+      grid.innerHTML = "";
+
+      const related = ProductService.related(product, 4);
+      related.forEach(p => {
+        const a = document.createElement("a");
+        a.href = p.detailUrl;
+        a.className = "related-card";
+        a.innerHTML = `
+          <div class="related-image-wrap">
+            <img src="${(p.images && p.images[0]) ? p.images[0] : p.img}" alt="${p.title}">
+          </div>
+          <div class="related-body">
+            <div class="related-name">${p.title}</div>
+            <button type="button" class="buy-btn" data-sku="${p.sku}">Buy Now</button>
+          </div>
+        `;
+        grid.appendChild(a);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const sku = getCurrentSKU();
+      const product = ProductService.bySKU(sku) || ProductService.all()[0];
+
+      if (!product) {
+        document.body.innerHTML = "<h2 style='padding:20px'>Product not found</h2>";
+        return;
+      }
+
+      renderProduct(product);
+
+      document.getElementById("prevImageBtn").addEventListener("click", () => goToImage(currentImageIndex - 1));
+      document.getElementById("nextImageBtn").addEventListener("click", () => goToImage(currentImageIndex + 1));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!-- enquiry-template.html -->
+<div class="enquiry-modal" id="{{PREFIX}}EnquiryModal">
+  <div class="enquiry-modal-content">
+    <button type="button" class="enquiry-modal-close" id="{{PREFIX}}EnquiryClose">&times;</button>
+
+    <h2 class="enquiry-modal-title">Product Enquiry</h2>
+    <p class="enquiry-modal-subtitle">
+      Fill the form below for:
+      <span id="{{PREFIX}}EnquiryProductTitle">Selected Product</span>
+    </p>
+
+    <form id="{{PREFIX}}EnquiryForm">
+      <input type="hidden" id="{{PREFIX}}EnquiryProductName" name="productName" />
+
+      <div class="enquiry-field">
+        <label for="{{PREFIX}}Name">Name<span>*</span></label>
+        <input type="text" id="{{PREFIX}}Name" name="name" class="enquiry-input" required />
+      </div>
+
+      <div class="enquiry-field">
+        <label for="{{PREFIX}}Phone">Phone No.<span>*</span></label>
+        <input type="tel" id="{{PREFIX}}Phone" name="phone" class="enquiry-input" required />
+      </div>
+
+      <div class="enquiry-field">
+        <label for="{{PREFIX}}Email">Email<span>*</span></label>
+        <input type="email" id="{{PREFIX}}Email" name="email" class="enquiry-input" required />
+      </div>
+
+      <div class="enquiry-field">
+        <label>Use purpose<span>*</span></label>
+        <div class="enquiry-purpose-group">
+          <label>
+            <input type="checkbox" name="{{PURPOSE_NAME}}" value="Personal use" />
+            Personal use
+          </label>
+          <label>
+            <input type="checkbox" name="{{PURPOSE_NAME}}" value="Business use" />
+            Business use
+          </label>
+        </div>
+      </div>
+
+      <div class="enquiry-field">
+        <label for="{{PREFIX}}Comment">Comment</label>
+        <textarea id="{{PREFIX}}Comment" name="comment" class="enquiry-textarea" placeholder="Write your query..."></textarea>
+      </div>
+
+      <div class="enquiry-field">
+        <label for="{{PREFIX}}Locality">Locality<span>*</span></label>
+        <input type="text" id="{{PREFIX}}Locality" name="locality" class="enquiry-input" required />
+      </div>
+
+      <div class="enquiry-row-two">
+        <div class="enquiry-field">
+          <label for="{{PREFIX}}Area">Area<span>*</span></label>
+          <input type="text" id="{{PREFIX}}Area" name="area" class="enquiry-input" required />
+        </div>
+        <div class="enquiry-field">
+          <label for="{{PREFIX}}Pincode">Pin Code<span>*</span></label>
+          <input type="text" id="{{PREFIX}}Pincode" name="pincode" class="enquiry-input" required />
+        </div>
+      </div>
+
+      <div class="enquiry-row-two">
+        <div class="enquiry-field">
+          <label for="{{PREFIX}}District">District<span>*</span></label>
+          <input type="text" id="{{PREFIX}}District" name="district" class="enquiry-input" required />
+        </div>
+        <div class="enquiry-field">
+          <label for="{{PREFIX}}State">State<span>*</span></label>
+          <input type="text" id="{{PREFIX}}State" name="state" class="enquiry-input" required />
+        </div>
+      </div>
+
+      <div class="enquiry-success" id="{{PREFIX}}EnquirySuccess">
+        Your enquiry is successfully submitted.
+      </div>
+
+      <button type="submit" class="enquiry-submit-btn">Submit</button>
+    </form>
+  </div>
+</div>

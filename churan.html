@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Powder - K C Products</title>
+  <link rel="stylesheet" href="style.css">
+  
+    
+  
+<!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for phone icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <style>
+    /* ✅ MOBILE TOP NAVBAR */
+.mobile-topbar {
+  display: none; /* Default hidden */
+  background-color: #f61212;
+  color: white;
+  padding: 8px 0;
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.mobile-topbar .topbar-content {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.mobile-topbar .phone-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: 0.3s ease;
+}
+
+.mobile-topbar .phone-link:hover {
+  text-decoration: underline;
+}
+
+/* ✅ Show only in mobile view */
+@media (max-width: 768px) {
+  .mobile-topbar {
+    display: block;
+  }
+
+  /* Hide contact number from main menubar in mobile */
+  .navbar .contact-number,
+  .menu-top-contact {
+    display: none !important;
+  }
+}
+
+
+/* Navbar Styles */
+.navbar {
+  width: 100%;
+  background-color: #ef5959;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 20px;
+  top: 0;
+  z-index: 1000;
+  overflow: hidden;       /* Needed for scrolling text */
+  position: relative;
+}
+
+/* 🔥 Container with fixed 80% width for scrolling */
+.navbar-content {
+  width: 80%;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 350;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  position: relative;
+
+  animation: growUp 0.9s ease-out forwards,
+             scrollText 15s linear infinite 1s; /* 5s = perfect centered wave animation */
+}
+
+
+/* 🌿 Load Animation (Your original animation, unchanged) */
+@keyframes growUp {
+  0% {
+    transform: scale(0.8) translateY(15px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 🌟 Centered Sliding Animation (does NOT go full width) */
+@keyframes scrollText {
+  0% {
+    transform: translateX(20%);   /* Start slightly right inside center */
+  }
+  50% {
+    transform: translateX(-20%);  /* Move slightly left inside center */
+  }
+  100% {
+    transform: translateX(20%);   /* Come back to same position */
+  }
+}
+
+/* CODE FOR MENU BAR  */
+  .menu-section nav {
+  display: flex;
+  align-items: center;
+ justify-content: space-evenly;
+  padding: 0px 50px;
+  background-color: #e9f2e7;
+  /* border-bottom: 2px solid #0b6939; */
+  font-family: "Poppins", sans-serif;
+  position: relative;
+}
+
+.logo img { height: 130px; width: 120px; }
+
+.menu-center ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-center ul li a {
+  text-decoration: none;
+  color: #f61212;
+  font-weight: 600;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.phone {
+  margin-left: 40px;
+}
+.phone a {
+  text-decoration: none;
+  color: #f61212;
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phone-icon {
+  background-color: #f61212;
+  color: white;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 25px;
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 4px;
+  z-index: 1001;
+}
+.hamburger span {
+  height: 2px;
+  width: 22px;
+  background-color: #0b6939;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+@media (max-width: 768px) {
+  .menu-center {
+    display: none;
+    width: 100%;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    background-color: #ffffff;
+    text-align: center;
+    border-top: 2px solid #0b6939;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+  .menu-center.active { display: block; }
+  .menu-center ul {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 0;
+  }
+  .hamburger { display: flex; }
+  .phone { margin-left: 0; }
+}
+  .menu-center ul li a:hover {
+  color: rgba(164, 6, 182, 0.675);
+}
+  /* 🏠 Home tag always blue rahe */
+.menu-center ul li:first-child a {
+  color: #f61212;
+  font-weight: bold;
+}
+
+/* ✨ Baaki tags hover hone par blue ho */
+.menu-center ul li a:hover {
+  color: rgba(164, 6, 182, 0.675);
+}
+
+/* 🌐 Slide Menu Style */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: -300px; /* hidden by default */
+  width: 260px;
+  height: 100%;
+  background: #ffffff;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+  transition: all 0.4s ease;
+  z-index: 9999;
+  padding-top: 60px;
+}
+
+/* Slide menu active state */
+.side-menu.active {
+  left: 0;
+}
+
+/* Menu links inside slide */
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.side-menu ul li {
+  padding: 15px 25px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.side-menu ul li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 18px;
+  font-weight: normal;
+  display: block;
+  transition: 0.3s;
+}
+
+.side-menu ul li a:hover {
+  color: blue;
+}
+
+/* ❌ Close button */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* ✨ Menu Grow-up Animation */
+@keyframes growUp {
+  0% {
+    transform: scale(0.8) translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 🌿 Apply animation when page loads */
+.menu-section nav,
+.menu-section .logo img,
+.menu-section .menu-center ul li,
+.menu-section .phone {
+  animation: growUp 0.8s ease-out forwards;
+}
+
+/* 🔹 Thoda delay har item me for cascading effect */
+.menu-section .logo img {
+  animation-delay: 0.1s;
+}
+.menu-section .menu-center ul li:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.menu-section .menu-center ul li:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.menu-section .menu-center ul li:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.menu-section .menu-center ul li:nth-child(4) {
+  animation-delay: 0.5s;
+}
+.menu-section .menu-center ul li:nth-child(5) {
+  animation-delay: 0.6s;
+}
+.menu-section .phone {
+  animation-delay: 0.7s;
+}
+
+/* 📱 MOBILE VIEW: Hide contact number in menubar */
+@media (max-width: 768px) {
+  .menu-section .phone {
+    display: none !important;
+  }
+}
+
+
+/* Footer Section */
+.footer-section {
+  background: linear-gradient(to bottom, #d9dedc, #e7e3e3);
+  color: #3a3838;
+  font-family: "Poppins", sans-serif;
+  padding-top: 40px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  gap: 20px;
+  padding-bottom: 30px;
+  border-bottom: 3px solid red;
+}
+
+.footer-about,
+.footer-links,
+.footer-contact,
+.footer-map {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-logo {
+  width: 115px;
+  margin: 0 auto -30px;
+  display: block;
+}
+
+.footer-heading,
+    .footer-links h4,
+    .footer-contact h4,
+    .footer-map h4 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 22px;
+      color: red;
+    }
+    .footer-heading-green {
+      color: red;
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: 700;
+      font-size: 19px;
+    }
+.footer-about p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Read More Button */
+.read-more-btn {
+  color: #e62929;                 /* text color */
+  border: 2px solid #e62929; 
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+  background: transparent;
+  padding: 9px 20px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.read-more-btn .arrow-btn {
+  /* background: #d52b2b; */
+  color: #df830c;
+  padding: 6px 10px;
+  border-radius: 50%;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.read-more-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background-color: #b90d0d;
+  color: white;
+}
+
+/* Quick Links */
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  margin-left: 0;
+}
+
+.footer-links{
+  text-align: left;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.footer-links ul li a:hover {
+  color: #f61212;
+}
+
+.footer-links ul li a.green-link {
+  color: #f61212;
+  font-weight: 700;
+}
+
+/* Follow Us Section */
+.footer-follow-heading {
+  color: #f61212;
+  font-size: 21px;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.social-icons a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f61212;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  background: #212221;
+  transform: scale(1.1);
+}
+
+/* Contact */
+/* Contact section improved style */
+.footer-contact .contact-item  {
+  margin-bottom: 20px;
+
+}
+
+.footer-contact i {
+  font-size: 22px;
+  color: #f61212;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.footer-contact .contact-label {
+  display: block;
+  color: #f61212;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.footer-contact p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  margin: 0;
+}
+
+
+/* Map */
+.footer-map iframe {
+  border-radius: 8px;
+}
+
+/* Copyright */
+.footer-bottom {
+  background: #f61212;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.footer-bottom p {
+  color: #fff;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .footer-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    justify-items: center;
+  }
+  .footer-about,
+  .footer-links,
+  .footer-contact,
+  .footer-map {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .footer-logo {
+    margin: 0 auto 10px;
+  }
+  .social-icons {
+    justify-content: flex-start;
+  }
+}
+/* ✅ Footer layout for large screens */
+@media (min-width: 993px) {
+  .footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columns side by side */
+    align-items: flex-start;
+    gap: 70px;
+    padding: 0 0px 40px;
+    border-bottom: 3px solid #f61212;
+  }
+
+  /* Quick Links */
+  .footer-links {
+    text-align: left;
+  }
+
+  .footer-links h4 {
+    color: #f61212;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .footer-links ul {
+    margin-top: 10px;
+  }
+
+  .footer-links ul li {
+    margin-bottom: 12px;
+  }
+
+  .footer-links ul li a {
+    font-size: 17px;
+    font-weight: 600;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links ul li a:hover {
+    color: #f61212;
+  }
+
+  /* Follow Us Section */
+  .footer-follow-heading {
+    color: #f61212;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-align: left;
+  }
+
+  .social-icons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+  }
+
+  .social-icons a {
+    color: #f0f1f1;
+    font-size: 20px;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s;
+  }
+
+  .social-icons a:hover {
+    transform: scale(1.2);
+    color: #f61212;
+  }
+
+  /* Contact Info */
+  .footer-contact {
+    text-align: left;
+  }
+
+  .footer-contact h4 {
+    color: #f61212;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .footer-contact p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  .footer-contact i {
+    color: #f61212;
+    margin-right: 10px;
+  }
+
+  /* Location */
+  .footer-map {
+    text-align: left;
+  }
+
+  .footer-map h4 {
+    color: #f61212;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  /* Footer Map Section */
+.footer-map iframe {
+  width: 100%;
+  height: 230px; /* 🔹 Increased height from 160px to 230px */
+  border-radius: 10px;
+  border: 2px solid #f61212;
+  }
+}
+@media (max-width: 992px) {
+  .footer-map iframe {
+    height: 280px; /* 🔹 Tablet view me thoda aur bada */
+  }
+}
+
+
+
+
+
+/* =========================🌿 Floating WhatsApp Icon ============================== */
+.whatsapp-float {
+  position: fixed !important;     /* <<< SCROLL KE BAAD BHI FIXED */
+  bottom: 20px;
+  right: 20px;
+
+  width: 55px;
+  height: 55px;
+  background-color: #25D366;
+  color: white;
+
+  border-radius: 50%;
+  text-align: center;
+  font-size: 28px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  z-index: 999999 !important;     /* <<< HAR CHEEZ KE UPAR DIKHNE KE LIYE */
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.whatsapp-float:hover {
+  background-color: #1ebe57;
+  transform: scale(1.1);
+}
+
+/* Mobile view */
+@media (max-width: 992px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+</style>
+
+
+<style>
+  :root{
+    --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#ffffff; --chip:#22c55e; --accent:#0ea5e9; --price:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial;color:var(--text);background:var(--bg)}
+  a{color:inherit;text-decoration:none}
+
+  .container{max-width:1200px;margin:0 auto;padding:24px 16px}
+  .muted{color:var(--muted)}
+
+  /* Header */
+  .breadcrumb{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .page-title{font-size:28px;font-weight:800;margin:4px 0 14px}
+
+  /* Toolbar */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 18px}
+  .select{
+    appearance:none;border:1px solid var(--line);padding:10px 36px 10px 12px;border-radius:10px;
+    background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>') no-repeat right 10px center;cursor:pointer
+  }
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1120px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+  .card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:10px;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.06)}
+  .imgwrap{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#f8fafc;border-radius:10px;overflow:hidden}
+  .imgwrap img{width:88%;height:88%;object-fit:contain;display:block;cursor:pointer;transition:transform .25s}
+  .card:hover .imgwrap img{transform:scale(1.03)}
+  .badge{position:absolute;left:8px;top:8px;background:var(--chip);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px}
+
+  .title{font-size:15px;font-weight:700;line-height:1.35}
+  .title a:hover{text-decoration:underline}
+  .stars{font-size:12px;color:#fbbf24}
+  .price{display:flex;gap:8px;align-items:center}
+  .price .old{color:var(--muted);text-decoration:line-through}
+  .price .new{color:var(--price);font-weight:800}
+
+  /* Product page (single) */
+  .single{max-width:1200px;margin:0 auto}
+  .single-grid{display:grid;grid-template-columns:1fr;gap:24px}
+  @media(min-width:992px){.single-grid{grid-template-columns:1fr 1fr}}
+  .gallery{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px}
+  .heroimg{aspect-ratio:1/1;background:#f8fafc;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .heroimg img{width:92%;height:92%;object-fit:contain}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+  .thumb{border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .thumb img{width:100%;height:100%;object-fit:contain;aspect-ratio:1/1}
+
+  .summary h1{margin:0 0 8px 0;font-size:28px;font-weight:800}
+  .pprice{margin:10px 0 14px 0}
+  .pprice .old{color:var(--muted);text-decoration:line-through;margin-right:8px}
+  .pprice .new{color:var(--price);font-weight:800;font-size:20px}
+
+  .qtyrow{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}
+  .qty{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .qty button{background:#f8fafc;border:none;width:36px;height:40px;cursor:pointer;font-size:18px}
+  .qty input{width:56px;height:40px;border:none;text-align:center;font-size:16px}
+  .btn{border:1px solid var(--line);background:#0b1220;color:#fff;padding:10px 16px;border-radius:10px;cursor:pointer}
+  .buybtn{background:var(--accent);border-color:var(--accent)}
+
+  .section-title{font-size:20px;font-weight:800;margin:0 0 10px 0}
+</style>
+</head>
+<body>
+
+  <!-- ✅ MOBILE TOP NAVBAR -->
+<div class="mobile-topbar">
+  <div class="topbar-content">
+    <a href="tel:+919412394976" class="phone-link">
+      <i class="fa-solid fa-phone"></i> +91 9412394976
+    </a>
+    <a href="https://wa.me/919837340405" class="phone-link" target="_blank">
+      <i class="fa-brands fa-whatsapp whatsapp-icon"></i> +91 9837340405
+    </a>
+  </div>
+</div>
+
+
+
+  <!-- 🌿 Navbar -->
+  <header class="navbar">
+      <div class="navbar-content">
+      100% Ayurvedic Products & Herbal Products
+    </div>
+  </header>
+
+
+<!-- 🌿 MENU SECTION -->
+<section class="menu-section">
+  <nav>
+    <!-- Left: Logo -->
+    <div class="logo">
+      <img src="/new_logo.png" alt="Website Logo">
+    </div>
+
+    <!-- Center: Menu -->
+    <div class="menu-center" id="menuCenter">
+      <ul class="nav-links">
+        <li><a href="/index.html" target="_self">Home</a></li>
+        <li><a href="/aboutus.html" target="_self">About Us</a></li>
+        <li><a href="/ourproducts.html" target="_self">Our Products</a></li>
+        <li><a href="/contactus.html" target="_self">Contact Us</a></li>
+        <li><a href="/dealership.html" target="_self">Dealership</a></li>
+        <li><a href="/certificates.html" target="_self">Certificates</a></li>
+      </ul>
+    </div>
+
+    <!-- Right: Phone -->
+    <div class="phone">
+      <a href="tel:+919837340405">
+        <span class="phone-icon">
+          <i class="fa-solid fa-phone"></i>
+        </span>
+        +91-9837340405
+      </a>
+    </div>
+
+    <!-- Hamburger for Mobile -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- 🌐 Slide Menu (for mobile view) -->
+  <div class="side-menu" id="sideMenu">
+    <div class="close-btn" id="closeBtn">&times;</div>
+    <ul>
+      <li><a href="/index.html" target="_self">Home</a></li>
+      <li><a href="/aboutus.html" target="_self">About Us</a></li>
+      <li><a href="/ourproducts.html" target="_self">Our Products</a></li>
+      <li><a href="/contactus.html" target="_self">Contact Us</a></li>
+      <li><a href="/dealership.html" target="_self">Dealership</a></li>
+      <li><a href="/certificates.html" target="_self">Certificates</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="container">
+  <!-- LIST VIEW -->
+  <div id="listView">
+    
+    <div class="toolbar">
+      <div class="muted" id="resultCount">Showing all 4 results</div>
+      <div>
+        
+        <select id="sort" class="select" aria-label="Sort products">
+          <option value="default">Default sorting</option>
+          <option value="popularity">Sort by popularity</option>
+          <option value="rating">Sort by average rating</option>
+          <option value="latest">Sort by latest</option>
+          <option value="priceAsc">Sort by price: low to high</option>
+          <option value="priceDesc">Sort by price: high to low</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <!-- PRODUCT DETAIL VIEW -->
+  <div id="detailView" style="display:none">
+    <button class="btn" id="backBtn">← Back to Churan</button>
+    <div style="height:14px"></div>
+
+    <div class="single">
+      <div class="single-grid">
+        <!-- Left: gallery -->
+        <div class="gallery">
+          <div class="heroimg"><img id="heroImg" src="" alt="" /></div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+
+        <!-- Right: summary -->
+        <div class="summary">
+          <h1 id="pTitle">Product</h1>
+          <div class="stars">★★★★★ <span class="muted">(5.0)</span></div>
+          <div class="pprice">
+            <span class="old" id="pOld"></span>
+            <span class="new" id="pNew"></span>
+          </div>
+
+          <p class="muted" id="pDesc" style="margin:0 0 12px 0">
+            <!-- dynamic description per product -->
+          </p>
+
+          <div class="qtyrow">
+            <div class="qty">
+              <button type="button" id="qMinus">−</button>
+              <input type="text" id="qty" value="1" />
+              <button type="button" id="qPlus">+</button>
+            </div>
+            <button class="btn" id="addCart">Add to cart</button>
+            <button class="btn buybtn" id="buyNow">Buy now</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:24px"></div>
+      <h3 class="section-title">Related products</h3>
+      <div class="grid" id="relatedGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+    </div>
+  </div>
+</div>
+
+
+<!--  CODE FOR FOOTER SECTION  -->
+<!-- Footer Section -->
+<footer class="footer-section">
+  <div class="footer-container">
+    <!-- Left Column -->
+    <div class="footer-about">
+      <img src="/new_logo.png" alt="OAP Logo" class="footer-logo" />
+      <p>
+        At KC Products, we believe that true wellness comes from nature.</p> 
+       <p>Our promise is simple: <b>Pure ingredients, authentic formulations, and dependable results.</b>
+      </p>
+
+
+      <a href="/aboutus.html" class="read-more-btn">Read More &gt;&gt;</a>
+
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4 class="footer-heading-green">Quick Link</h4>
+      <ul>
+        <li><a href="/index.html" class="green-link">Home</a></li>
+        <li><a href="/aboutus.html">About Us</a></li>
+        <li><a href="/ourproducts.html">Our Products</a></li>
+        <li><a href="/contactus.html">Contact Us</a></li>
+        <li><a href="/dealership.html" target="_self">Dealership</a></li>
+        <li><a href="/certificates.html" target="_self">Certificates</a></li>
+      </ul>
+
+      <!-- New Follow Us Section -->
+      <h4 class="footer-follow-heading">Follow Us</h4>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com/" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <!-- Contact Info -->
+<div class="footer-contact">
+  <h4>Contact Info</h4>
+
+  <div class="contact-item">
+    <i class="fas fa-map-marker-alt"></i>
+    <span class="contact-label">Address</span>
+    <p>Agra, Uttar Pradesh</p>
+  </div>
+
+  <div class="contact-item">
+    <i class="fas fa-phone"></i>
+    <span class="contact-label">Phone</span>
+    <p>+91-9412394976, +91-9837340405</p>
+  </div>
+
+  <div class="contact-item">
+    <i class="fas fa-envelope"></i>
+    <span class="contact-label">Email</span>
+    <p>info@kcproducts.com</p>
+  </div>
+</div>
+
+    <!-- Location -->
+    <div class="footer-map">
+      <h4>Location</h4>
+      <iframe
+        id="userLocationMap"
+        width="100%"
+        height="160"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    <p>Copyright © 2025 K C Products. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+
+
+
+
+
+<!-- ✅ JS Toggle Script -->
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const sideMenu = document.getElementById('sideMenu');
+  const closeBtn = document.getElementById('closeBtn');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.add('active');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    sideMenu.classList.remove('active');
+  });
+
+  
+  window.addEventListener("load", () => {
+    const elements = document.querySelectorAll(
+      ".menu-section nav, .menu-section .logo img, .menu-section .menu-center ul li, .menu-section .phone"
+    );
+    elements.forEach(el => {
+      el.style.animationPlayState = "running";
+    });
+  });
+
+  // Ye code khud se hi detect krk user ko home page pr layega.
+  document.addEventListener("DOMContentLoaded", () => {
+    const homeLink = document.querySelector('a[href="home.html"]');
+
+    if (homeLink) {
+      homeLink.addEventListener("click", function (event) {
+        // Current page ka filename nikal lo
+        const currentPage = window.location.pathname.split("/").pop();
+
+        if (currentPage === "home.html" || currentPage === "" || currentPage === "index.html") {
+          // Agar user already home page par hai → prevent default navigation
+          event.preventDefault();
+          // Page refresh karo
+          window.location.reload();
+          // Page ko top se show karna
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          // Agar user kisi aur page par hai → home page open karo
+          window.location.href = "home.html";
+        }
+      });
+    }
+  });
+
+</script>
+
+
+<!-- CODE FOR LOCATION SECTION -->
+ <!-- 📍 Script for showing user's live location -->
+<script>
+  // Geolocation function to load live map
+  function loadUserMap() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const mapFrame = document.getElementById("userLocationMap");
+          mapFrame.src = `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+        },
+        function () {
+          // fallback location (Meerut)
+          document.getElementById("userLocationMap").src =
+            "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+        }
+      );
+    } else {
+      // Browser doesn't support Geolocation
+      document.getElementById("userLocationMap").src =
+        "https://www.google.com/maps?q=Om+Ayurvedic+Pharmacy,+Meerut&output=embed";
+    }
+  }
+
+  loadUserMap();
+</script>
+
+
+
+<script>
+/* ================== DATA: Replace with your real images/values ================== */
+/* Use full URLs or relative paths like "images/churan/anardana.jpg" */
+const products = [
+  {
+    id:1,
+    title:"Gas Paas Powder",
+    img:"/images/product-1.avif",
+    price:199,
+    old:249,
+    rating:5,
+    badge:"-20%",
+    createdAt:Date.now()-1*86400000,
+    images:[
+      "/images/product-1.avif",
+      "https://via.placeholder.com/900x900.png?text=Gas+Paas+Powder+Alt"
+    ],
+    desc:"Gas Paas Powder is an ayurvedic digestive powder that helps relieve gas, acidity and heaviness after meals."
+  },
+  {
+    id:2,
+    title:"Amla Powder",
+    img:"/images/product-1.avif",
+    price:260,
+    old:300,
+    rating:5,
+    createdAt:Date.now()-2*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Amla Powder is rich in Vitamin C and antioxidants, known to support hair health, immunity and overall wellness."
+  },
+  {
+    id:3,
+    title:"Reetha Powder",
+    img:"/images/product-1.avif",
+    price:149,
+    old:179,
+    rating:5,
+    createdAt:Date.now()-3*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Reetha Powder is a natural cleanser used traditionally for gentle hair and scalp cleaning without harsh chemicals."
+  },
+  {
+    id:4,
+    title:"Shika Kai Powder",
+    img:"/images/product-1.avif",
+    price:149,
+    old:179,
+    rating:5,
+    createdAt:Date.now()-8*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Shika Kai Powder helps in maintaining healthy, soft and shiny hair and is often used as a natural shampoo base."
+  },
+  {
+    id:5,
+    title:"Indigo Powder",
+    img:"/images/product-1.avif",
+    price:149,
+    old:179,
+    rating:5,
+    createdAt:Date.now()-8*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Indigo Powder is commonly used with henna to give natural dark tones to hair without synthetic dyes."
+  },
+  {
+    id:6,
+    title:"Hibiscus (Gudhal) Powder",
+    img:"/images/product-1.avif",
+    price:149,
+    old:179,
+    rating:5,
+    createdAt:Date.now()-8*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Hibiscus (Gudhal) Powder helps in nourishing hair roots, reducing dryness and supporting healthy scalp."
+  },
+  {
+    id:7,
+    title:"Bhringraj Powder",
+    img:"/images/product-1.avif",
+    price:149,
+    old:179,
+    rating:5,
+    createdAt:Date.now()-8*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Bhringraj Powder is known in Ayurveda for promoting hair growth and helping reduce hair fall."
+  },
+  {
+    id:8,
+    title:"Moringa Powder",
+    img:"/images/product-1.avif",
+    price:149,
+    old:179,
+    rating:5,
+    createdAt:Date.now()-8*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Moringa Powder is a nutrient-rich superfood that supports energy, immunity and overall vitality."
+  },
+  {
+    id:9,
+    title:"Multani Mitti Powder",
+    img:"/images/product-1.avif",
+    price:149,
+    old:179,
+    rating:5,
+    createdAt:Date.now()-8*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Multani Mitti Powder is a natural clay used for deep cleansing of skin, absorbing excess oil and impurities."
+  },
+  {
+    id:10,
+    title:"Mulethi Powder",
+    img:"/images/product-1.avif",
+    price:149,
+    old:179,
+    rating:5,
+    createdAt:Date.now()-8*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Mulethi Powder is traditionally used to soothe throat, support respiratory health and improve digestion."
+  },
+  {
+    id:11,
+    title:"Rose Marry Powder",
+    img:"/images/product-1.avif",
+    price:149,
+    old:179,
+    rating:5,
+    createdAt:Date.now()-8*86400000,
+    images:["/images/product-1.avif"],
+    desc:"Rose Marry Powder is known for its aromatic and antioxidant properties, often used for hair and skin care."
+  }
+];
+
+let current = [...products];
+
+/* ================== ELEMENTS ================== */
+const gridEl = document.getElementById('grid');
+const resultCountEl = document.getElementById('resultCount');
+const listView = document.getElementById('listView');
+const detailView = document.getElementById('detailView');
+const detailTitle = document.getElementById('pTitle');
+const heroImg = document.getElementById('heroImg');
+const thumbs = document.getElementById('thumbs');
+const pOld = document.getElementById('pOld');
+const pNew = document.getElementById('pNew');
+const pDesc = document.getElementById('pDesc');
+const relatedGrid = document.getElementById('relatedGrid');
+const sortSel = document.getElementById('sort');
+
+/* ================== HELPERS ================== */
+function currency(v){ return '₹'+Number(v).toFixed(0); }
+function clipText(str, n=160){ return str.length>n ? str.slice(0,n-1)+'…' : str; }
+
+function productCard(p){
+  return `
+    <article class="card" aria-label="${p.title}">
+      <div class="imgwrap">
+        ${p.badge ? `<span class="badge">${p.badge}</span>`:''}
+        <img id="img-${p.id}" src="${p.img}" alt="${p.title}" loading="lazy" />
+      </div>
+      <h3 class="title"><a href="#" id="title-${p.id}">${p.title}</a></h3>
+      <div class="stars">★★★★★ <span class="muted">(5.0)</span></div>
+      <div class="price">
+        ${p.old ? `<span class="old">${currency(p.old)}</span>` : ''}
+        ${p.price ? `<span class="new">${currency(p.price)}</span>` : ''}
+      </div>
+    </article>
+  `;
+}
+
+/* ================== LIST RENDER ================== */
+function renderList(){
+  resultCountEl.textContent = `Showing 1–${current.length} of ${current.length} results`;
+  gridEl.innerHTML = current.map(productCard).join('');
+
+  current.forEach(p=>{
+    document.getElementById(`img-${p.id}`).addEventListener('click', ()=>openDetail(p.id));
+    document.getElementById(`title-${p.id}`).addEventListener('click', (e)=>{e.preventDefault();openDetail(p.id);});
+  });
+}
+
+/* ================== SORT ================== */
+sortSel.addEventListener('change', ()=>{
+  current = [...products];
+  const v = sortSel.value;
+  if(v==='latest') current.sort((a,b)=>b.createdAt-a.createdAt);
+  if(v==='priceAsc') current.sort((a,b)=>(a.price??0)-(b.price??0));
+  if(v==='priceDesc') current.sort((a,b)=>(b.price??0)-(a.price??0));
+  // (popularity & rating kept same for demo)
+  renderList();
+});
+
+/* ================== DETAIL (OPEN) ================== */
+let currentId = null;
+
+function openDetail(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  currentId = id;
+
+  location.hash = `#product-${id}`;
+  listView.style.display='none';
+  detailView.style.display='block';
+
+  // Content
+  detailTitle.textContent = p.title;
+  heroImg.src = p.images && p.images.length ? p.images[0] : p.img;
+  pOld.textContent = p.old ? currency(p.old) : '';
+  pNew.textContent = p.price ? currency(p.price) : '';
+
+  // 👉 Amrit Cough Syrup style: product-wise clear description
+  const baseDesc = p.desc || `${p.title} is an ayurvedic powder formulation. Add exact composition, benefits and usage details here.`;
+  pDesc.textContent = clipText(baseDesc, 220);
+
+  // Thumbnails
+  thumbs.innerHTML = (p.images || []).map((u,i)=>`
+    <div class="thumb"><img src="${u}" alt="${p.title} image ${i+1}"></div>
+  `).join('');
+  Array.from(thumbs.querySelectorAll('.thumb img')).forEach(img=>{
+    img.onclick = ()=>{ heroImg.src = img.src; };
+  });
+
+  // Related (pick 4 others)
+  const related = products.filter(x=>x.id!==p.id).slice(0,4);
+  relatedGrid.innerHTML = related.map(r=>`
+    <article class="card" style="padding:10px">
+      <div class="imgwrap"><img src="${r.img}" alt="${r.title}" onclick="openDetail(${r.id})"></div>
+      <h4 class="title" style="font-size:14px;margin:6px 0">
+        <a href="#" onclick="openDetail(${r.id});return false;">${r.title}</a>
+      </h4>
+      <div class="price">${r.price?`<span class="new">${currency(r.price)}</span>`:''}</div>
+    </article>
+  `).join('');
+
+  // Qty buttons & actions (same feel as Amrit Cough Syrup page)
+  const qtyEl = document.getElementById('qty');
+  document.getElementById('qMinus').onclick = ()=>{
+    const n=Math.max(1,(parseInt(qtyEl.value)||1)-1);
+    qtyEl.value=n;
+  };
+  document.getElementById('qPlus').onclick  = ()=>{
+    const n=(parseInt(qtyEl.value)||1)+1;
+    qtyEl.value=n;
+  };
+  document.getElementById('addCart').onclick = ()=>alert(`Added ${qtyEl.value} × ${p.title} to cart`);
+  document.getElementById('buyNow').onclick  = ()=>alert('Proceed to checkout');
+
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ================== DETAIL (BACK) ================== */
+function backToList(){
+  if(location.hash.startsWith('#product-')) history.pushState("", document.title, window.location.pathname + window.location.search);
+  detailView.style.display='none';
+  listView.style.display='block';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.getElementById('backBtn').addEventListener('click', backToList);
+window.addEventListener('hashchange', ()=>{ if(!location.hash.startsWith('#product-')) backToList(); });
+
+/* ================== INIT ================== */
+renderList();
+if(location.hash.startsWith('#product-')){
+  const id = Number(location.hash.replace('#product-',''));
+  if(id) openDetail(id);
+}
+</script>
+
+<!-- 🌿 Floating WhatsApp Button -->
+<a href="https://wa.me/919837340405" 
+   class="whatsapp-float" 
+   target="_blank" 
+   aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+</body>
+</html>
